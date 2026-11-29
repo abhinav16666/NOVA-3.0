@@ -63,11 +63,15 @@ app.get("/api/health", (_req, res) => {
   res.json({ ok: true, service: "NOVA image editor" });
 });
 
-app.post("/api/edit", editLimiter, upload.single("image"), async (req, res) => {
+function requireAccessCode(req, res, next) {
+  if (req.get("X-NOVA-ACCESS-CODE") !== accessCode) {
+    return res.status(401).json({ error: "Access code is missing or incorrect." });
+  }
+  next();
+}
+
+app.post("/api/edit", editLimiter, requireAccessCode, upload.single("image"), async (req, res) => {
   try {
-    if (req.get("X-NOVA-ACCESS-CODE") !== accessCode) {
-      return res.status(401).json({ error: "Access code is missing or incorrect." });
-    }
     if (!req.file) return res.status(400).json({ error: "Choose a photo before editing." });
     if (!hasValidImageSignature(req.file)) {
       return res.status(400).json({ error: "The uploaded file does not match its image type." });
@@ -93,7 +97,7 @@ app.post("/api/edit", editLimiter, upload.single("image"), async (req, res) => {
     ].join("\n");
 
     const result = await client.images.edit({
-      model: process.env.OPENAI_IMAGE_MODEL || "gpt-image-2.6-flare",
+      model: process.env.OPENAI_IMAGE_MODEL || "gpt-image-2",
       image: await toFile(req.file.buffer, req.file.originalname, { type: req.file.mimetype }),
       prompt: instruction,
       quality: "medium"

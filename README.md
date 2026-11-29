@@ -17,7 +17,7 @@ The selected Cloudflare model is currently listed as beta and at $0.00 per step.
 2. Open **Workers & Pages** and create a **Pages** project.
 3. Connect the GitHub repository `abhinav16666/NOVA-3.0`.
 4. Select branch `nova/real-photo-editor` for the first test.
-5. Framework preset: **None**. Build command: leave blank. Build output directory: `/` (the repository root).
+5. Framework preset: **None**. Build command: leave blank. Build output directory: `.` (the repository root).
 6. Deploy the project.
 7. In the Pages project, open **Settings → Functions → Workers AI bindings** (or the bindings section shown in your dashboard).
 8. Add a binding with variable name `AI`, then save and redeploy.

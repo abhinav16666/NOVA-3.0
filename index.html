@@ -4,406 +4,375 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="NOVA 4.0 - Customize your own AI assistant theme.">
+<meta name="description" content="NOVA 4.0 Theme Studio - Customize your own AI workspace.">
 <title>NOVA 4.0 | Ultimate Theme Studio</title>
 <style>
 :root {
-  --bg:#07110d;
-  --panel:#0d1c15;
-  --accent:#00ff88;
-  --text:#e7fff1;
-  --muted:#8ba99a;
-  --bubble:#123b29;
+  --bg:#07110c;
+  --panel:#101d15;
+  --accent:#39ff88;
+  --text:#eafff0;
+  --muted:#91a99a;
+  --bubble:#183c27;
   --radius:18px;
-  --font:Inter,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 body{
   margin:0;background:var(--bg);color:var(--text);
-  font-family:var(--font);min-height:100vh;
+  font-family:Arial,sans-serif;min-height:100vh;
   transition:background .3s,color .3s;
 }
-button,input,select{font:inherit}
-button{
-  border:1px solid var(--accent);background:var(--accent);
-  color:#07110d;padding:10px 14px;border-radius:10px;
-  cursor:pointer;font-weight:700;
-}
-button:hover{filter:brightness(1.12)}
-.secondary{background:transparent;color:var(--text)}
 header{
-  padding:18px 24px;border-bottom:1px solid var(--accent);
   display:flex;align-items:center;justify-content:space-between;
-  gap:12px;flex-wrap:wrap;background:var(--panel);
+  padding:18px 5%;border-bottom:1px solid #ffffff20;
+  background:var(--panel);position:sticky;top:0;z-index:5;
 }
-.logo{font-size:25px;font-weight:900;letter-spacing:3px}
-.logo span{color:var(--accent)}
-.layout{display:grid;grid-template-columns:280px 1fr;min-height:calc(100vh - 70px)}
-aside{
-  background:var(--panel);padding:20px;border-right:1px solid var(--accent);
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:var(--accent)}
+.logo span{font-size:11px;display:block;letter-spacing:5px}
+button,select,input{font:inherit}
+button{
+  cursor:pointer;border:1px solid var(--accent);color:var(--accent);
+  background:transparent;padding:10px 15px;border-radius:10px;
+  transition:.2s;
 }
-main{padding:24px;min-width:0}
-h1{margin-top:0}
-h2{font-size:18px}
-.small{color:var(--muted);font-size:13px}
-.section{margin:24px 0}
-label{display:block;margin:12px 0 6px;color:var(--muted);font-size:13px}
-input[type=color]{width:100%;height:42px;background:transparent;border:0;cursor:pointer}
-input[type=range]{width:100%;accent-color:var(--accent)}
-input[type=file]{width:100%;font-size:12px}
-select{
-  width:100%;padding:10px;border-radius:9px;
-  background:var(--bg);color:var(--text);border:1px solid var(--accent);
+button:hover{background:var(--accent);color:#061009}
+main{
+  max-width:1300px;margin:auto;padding:28px 4%;
+  display:grid;grid-template-columns:270px 1fr;gap:24px;
 }
-.themes{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:13px;margin-top:18px;
+aside,.workspace,.preview{
+  background:var(--panel);border:1px solid #ffffff20;
+  border-radius:var(--radius);padding:20px;
 }
+h2{font-size:19px;margin-top:0}
+h3{font-size:15px;color:var(--muted);margin-top:24px}
+.theme-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .theme{
-  min-height:90px;padding:13px;border-radius:13px;
-  border:1px solid #52645a;background:var(--panel);
-  color:var(--text);text-align:left;cursor:pointer;
+  padding:12px 7px;border:1px solid #ffffff25;
+  border-radius:10px;text-align:center;font-size:12px;
+  cursor:pointer;background:#ffffff08;
 }
-.theme:hover,.theme.active{border:2px solid var(--accent)}
-.swatches{display:flex;gap:5px;margin-bottom:12px}
-.swatches i{width:19px;height:19px;border-radius:50%;display:block}
+.theme:hover,.theme.active{border-color:var(--accent);background:#ffffff18}
+.dot{
+  width:22px;height:22px;border-radius:50%;margin:0 auto 7px;
+  border:1px solid #ffffff55;
+}
+.control{margin:13px 0}
+.control label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
+input[type=color]{width:100%;height:38px;background:transparent;border:0;cursor:pointer}
+input[type=range],select,input[type=text]{width:100%}
+select,input[type=text]{
+  padding:10px;background:var(--bg);color:var(--text);
+  border:1px solid #ffffff30;border-radius:8px;
+}
+input[type=file]{width:100%;font-size:12px}
+.workspace{min-width:0}
+.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 .preview{
-  background:var(--panel);border:1px solid var(--accent);
-  border-radius:var(--radius);padding:18px;margin-top:20px;
-  min-height:330px;
+  margin-top:20px;min-height:390px;
+  background:var(--bg);display:flex;flex-direction:column;
+  gap:15px;overflow:hidden;
 }
-.preview-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.messages{display:flex;flex-direction:column;gap:13px;margin:25px 0}
+.preview-title{color:var(--accent);font-size:24px;font-weight:bold}
 .message{
-  padding:13px 16px;border-radius:var(--radius);
-  max-width:85%;background:var(--bubble);line-height:1.5;
+  padding:14px 17px;border-radius:var(--radius);
+  background:var(--bubble);max-width:85%;line-height:1.5;
 }
-.user{align-self:flex-end;background:var(--accent);color:#07110d}
-.bot{align-self:flex-start}
-.chatbar{display:flex;gap:8px}
-.chatbar input{
-  min-width:0;flex:1;padding:13px;border-radius:12px;
-  border:1px solid var(--accent);background:var(--bg);color:var(--text);
+.message.user{align-self:flex-end;background:var(--accent);color:#07110c}
+.message.ai{align-self:flex-start}
+.preview-bottom{margin-top:auto;display:flex;gap:8px}
+.preview-bottom input{
+  flex:1;min-width:0;padding:13px;border-radius:12px;
+  border:1px solid #ffffff30;background:var(--panel);color:var(--text);
 }
-.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
-footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
-body.no-motion *{transition:none!important;animation:none!important}
-@media(max-width:760px){
-  .layout{grid-template-columns:1fr}
-  aside{border-right:0;border-bottom:1px solid var(--accent)}
-  main{padding:17px}
+.status{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:var(--accent);color:#07110c;padding:12px 20px;
+ border-radius:10px;display:none;z-index:10}
+@media(max-width:800px){
+ main{grid-template-columns:1fr;padding:15px}
+ header{padding:15px}
+ .theme-list{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:420px){
+ .theme-list{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">NOVA<span> 4.0</span></div>
-  <div>
-    <button class="secondary" id="resetBtn">Reset</button>
-    <button id="saveBtn">Save Theme</button>
-  </div>
+  <div class="logo">NOVA <span>VERSION 4.0</span></div>
+  <button onclick="resetTheme()">Reset Theme</button>
 </header>
 
-<div class="layout">
+<main>
 <aside>
   <h2>🎨 Theme Studio</h2>
-  <p class="small">Create your own NOVA experience.</p>
+  <p class="status">Choose a theme and make NOVA yours.</p>
+  <h3>24 READY-MADE THEMES</h3>
+  <div class="theme-list" id="themes"></div>
 
-  <div class="section">
-    <h2>Custom colours</h2>
-    <label>Background</label>
-    <input type="color" id="bgColor" value="#07110d">
-    <label>Accent colour</label>
-    <input type="color" id="accentColor" value="#00ff88">
-    <label>Text colour</label>
-    <input type="color" id="textColor" value="#e7fff1">
-    <label>Chat bubble colour</label>
-    <input type="color" id="bubbleColor" value="#123b29">
+  <h3>YOUR CUSTOM DESIGN</h3>
+  <div class="control">
+    <label>Background colour</label>
+    <input type="color" id="bgColor" value="#07110c" onchange="customize()">
   </div>
-
-  <div class="section">
-    <h2>Typography</h2>
+  <div class="control">
+    <label>Accent colour</label>
+    <input type="color" id="accentColor" value="#39ff88" onchange="customize()">
+  </div>
+  <div class="control">
+    <label>Text colour</label>
+    <input type="color" id="textColor" value="#eafff0" onchange="customize()">
+  </div>
+  <div class="control">
     <label>Font style</label>
-    <select id="fontSelect">
-      <option value="Arial,sans-serif">Arial</option>
-      <option value="Inter,Arial,sans-serif">Inter</option>
-      <option value="Georgia,serif">Georgia</option>
-      <option value="'Courier New',monospace">Courier New</option>
-      <option value="Verdana,sans-serif">Verdana</option>
-      <option value="Tahoma,sans-serif">Tahoma</option>
+    <select id="fontChoice" onchange="customize()">
+      <option value="Arial,sans-serif">Modern</option>
+      <option value="Georgia,serif">Classic</option>
+      <option value="monospace">Coding</option>
+      <option value="Verdana,sans-serif">Clean</option>
+      <option value="Trebuchet MS,sans-serif">Rounded</option>
     </select>
   </div>
-
-  <div class="section">
-    <h2>Appearance</h2>
+  <div class="control">
     <label>Chat bubble roundness</label>
-    <input type="range" id="radiusRange" min="0" max="35" value="18">
-    <label>Wallpaper image</label>
-    <input type="file" id="wallpaperInput" accept="image/*">
-    <div class="actions">
-      <button class="secondary" id="removeWallpaper">Remove wallpaper</button>
-    </div>
-    <label>
-      <input type="checkbox" id="motionToggle" checked>
-      Enable transitions
-    </label>
+    <input type="range" id="roundness" min="0" max="35" value="18" oninput="customize()">
   </div>
-
-  <div class="section">
-    <h2>Theme tools</h2>
-    <div class="actions">
-      <button id="exportBtn">Export theme</button>
-      <button class="secondary" id="importBtn">Import theme</button>
-      <input type="file" id="importFile" accept=".json,application/json" hidden>
-    </div>
+  <div class="control">
+    <label>Background wallpaper</label>
+    <input type="file" id="wallpaper" accept="image/*" onchange="uploadWallpaper(event)">
+  </div>
+  <div class="control">
+    <label>Animation</label>
+    <select id="animationChoice" onchange="setAnimation()">
+      <option value="none">None</option>
+      <option value="glow">Glow</option>
+      <option value="float">Floating</option>
+    </select>
   </div>
 </aside>
 
-<main>
-  <h1>Welcome to NOVA 4.0</h1>
-  <p class="small">Choose a theme or customize every detail yourself.</p>
+<section class="workspace">
+  <div class="topline">
+    <div>
+      <h2>Live Preview</h2>
+      <p class="status">See your changes instantly.</p>
+    </div>
+    <button onclick="saveTheme()">Save Theme</button>
+  </div>
 
-  <h2>24 ready-made themes</h2>
-  <div class="themes" id="themeGrid"></div>
-
-  <div class="preview">
-    <div class="preview-top">
-      <div>
-        <strong>✨ NOVA Assistant</strong>
-        <div class="small">Theme live preview</div>
-      </div>
-      <span class="small">● Online demo</span>
+  <div class="preview" id="preview">
+    <div class="preview-title">NOVA AI</div>
+    <p class="status">Your personal digital workspace.</p>
+    <div class="message ai">Hello! Welcome to NOVA 4.0. Customize my appearance!</div>
+    <div class="message user">I designed this theme myself.</div>
+    <div class="message ai">That looks awesome! Your creativity, your NOVA.</div>
+    <div class="preview-bottom">
+      <input type="text" placeholder="Type a demo message..." id="demoInput">
+      <button onclick="sendDemo()">Send</button>
     </div>
-    <div class="messages" id="messages">
-      <div class="message bot">Hello! Welcome to NOVA 4.0. Try customizing my appearance!</div>
-      <div class="message user">Your new design looks amazing!</div>
-      <div class="message bot">Thank you! Choose any theme and make it yours.</div>
-    </div>
-    <div class="chatbar">
-      <input id="chatInput" placeholder="Try a demo message...">
-      <button id="sendBtn">Send</button>
-    </div>
-    <p class="small">Demo chat only — messages are not sent to a real AI.</p>
   </div>
 
   <div class="actions">
-    <button id="randomBtn">🎲 Random theme</button>
-    <button class="secondary" id="clearChatBtn">Clear preview chat</button>
+    <button onclick="exportTheme()">Export Theme</button>
+    <button onclick="document.getElementById('importFile').click()">Import Theme</button>
+    <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importTheme(event)">
+    <button onclick="toggleMode()">Light / Dark</button>
+    <button onclick="resetTheme()">Restore Default</button>
   </div>
+  <p class="status" style="margin-top:20px">
+    NOVA 4.0 Theme Studio · Frontend demo. Theme settings are saved in this browser.
+  </p>
+</section>
 </main>
-</div>
-
-<footer>© 2026 NOVA 4.0 · Ultimate Theme Studio</footer>
+<footer>© 2026 NOVA 4.0 · Designed by You</footer>
+<div id="toast"></div>
 
 <script>
 const themes = [
- ["Matrix Green","#07110d","#00ff88","#e7fff1","#123b29"],
- ["Glassmorphism","#101827","#70d6ff","#f0f7ff","#253b55"],
- ["Cyber Purple","#10071c","#b967ff","#f5eaff","#35164c"],
- ["Minimal White","#f4f5f7","#333333","#171717","#dedfe5"],
- ["Luxury Gold","#17130b","#d6ad55","#fff4d6","#40321b"],
- ["Holographic Blue","#061629","#37c9ff","#e4f8ff","#103c61"],
- ["Sunset Gradient","#27101d","#ff9566","#fff0e7","#59243a"],
- ["Cyber Red","#19090c","#ff3c55","#ffe8eb","#4c1721"],
- ["Neon Cyan","#061719","#00f5ff","#e4ffff","#104247"],
- ["Pastel Dream","#242035","#ff9fcb","#fff0fa","#55405f"],
- ["Chrome Silver","#171b22","#bfc9d8","#f1f4f8","#3a424e"],
- ["Ocean Deep","#061c2b","#36b6cf","#e5fbff","#10435a"],
- ["Soft Beige","#eee5d8","#98775a","#33291f","#d3c1aa"],
- ["Synthwave","#190b2e","#ff54d9","#fff0ff","#46205c"],
- ["Forest","#102016","#80c879","#efffea","#24432c"],
- ["Galaxy","#0b0920","#9b8cff","#f3efff","#29204e"],
- ["Midnight Red","#16090d","#ed5366","#ffecef","#421c26"],
- ["Aurora","#071a20","#65e6c4","#e7fff9","#17443f"],
- ["Crystal White","#f6f8ff","#7189d8","#202947","#e0e6fa"],
- ["Steampunk","#21180f","#d59b50","#f9e4c3","#50351e"],
- ["Hologram","#10102a","#a8a2ff","#f1efff","#302e62"],
- ["Graphite","#17191c","#a4adb8","#f1f3f5","#353a40"],
- ["Toxic Lime","#101607","#b7ff28","#f4ffdb","#354c0e"],
- ["Lava","#220d08","#ff6b26","#fff0e6","#642512"]
+["Matrix Green","#07110c","#39ff88","#eafff0"],
+["Glassmorphism","#101522","#76d7ff","#ffffff"],
+["Cyber Purple","#100820","#b56cff","#f4eaff"],
+["Minimal White","#f4f5f8","#4658db","#171923"],
+["Luxury Gold","#17130a","#d9ad50","#fff3d1"],
+["Holographic Blue","#061426","#00cfff","#e4f8ff"],
+["Sunset Gradient","#291322","#ff8066","#fff0e8"],
+["Cyber Red","#19090c","#ff334f","#ffe9ed"],
+["Neon Cyan","#03191c","#00ffe0","#e0ffff"],
+["Pastel Dream","#fff0f5","#e78bb8","#493342"],
+["Chrome Silver","#171b20","#bfc9d4","#f5f7fa"],
+["Ocean Deep","#061c2b","#25b8d8","#e0faff"],
+["Soft Beige","#eee4d3","#a57c50","#382c20"],
+["Synthwave","#170b30","#ff50dc","#fbeaff"],
+["Forest","#0c1b12","#75b879","#e8ffea"],
+["Galaxy","#100b29","#9876ff","#f0eaff"],
+["Midnight Red","#160c12","#e83c62","#ffe8ee"],
+["Aurora","#061a20","#58efc2","#e7fff9"],
+["Crystal White","#edf4fa","#3795cc","#172c3d"],
+["Steampunk","#21160d","#ce9655","#fff0d5"],
+["Hologram","#0c1425","#68baff","#eff7ff"],
+["Graphite","#191919","#a4a4a4","#f2f2f2"],
+["Toxic Lime","#101800","#c6ff00","#f5ffdc"],
+["Lava","#230b08","#ff6b24","#fff0e5"]
 ];
 
 const root = document.documentElement;
-const $ = id => document.getElementById(id);
-let wallpaper = "";
+const themeBox = document.getElementById("themes");
+let current = 0;
+let wallpaperData = "";
 
-function applyTheme(t) {
-  const [name,bg,accent,text,bubble] = t;
-  setVars(bg,accent,text,bubble);
-  document.querySelectorAll(".theme").forEach(el => {
-    el.classList.toggle("active",el.dataset.name===name);
-  });
-  $("bgColor").value=bg;
-  $("accentColor").value=accent;
-  $("textColor").value=text;
-  $("bubbleColor").value=bubble;
+themes.forEach((t,i)=>{
+  const el=document.createElement("div");
+  el.className="theme";
+  el.innerHTML=`<div class="dot" style="background:${t[1]};box-shadow:inset 0 0 0 7px ${t[2]}"></div>${i+1}. ${t[0]}`;
+  el.onclick=()=>applyTheme(i);
+  themeBox.appendChild(el);
+});
+
+function applyTheme(i){
+  current=i;
+  const t=themes[i];
+  document.getElementById("bgColor").value=t[1];
+  document.getElementById("accentColor").value=t[2];
+  document.getElementById("textColor").value=t[3];
+  document.querySelectorAll(".theme").forEach((e,n)=>e.classList.toggle("active",n===i));
+  customize();
 }
 
-function setVars(bg,accent,text,bubble) {
+function customize(){
+  const bg=document.getElementById("bgColor").value;
+  const accent=document.getElementById("accentColor").value;
+  const text=document.getElementById("textColor").value;
+  const font=document.getElementById("fontChoice").value;
+  const radius=document.getElementById("roundness").value;
   root.style.setProperty("--bg",bg);
   root.style.setProperty("--accent",accent);
   root.style.setProperty("--text",text);
-  root.style.setProperty("--bubble",bubble);
-  root.style.setProperty("--panel",blend(bg));
+  root.style.setProperty("--radius",radius+"px");
+  root.style.setProperty("--bubble",accent+"30");
+  document.body.style.fontFamily=font;
+  document.querySelectorAll(".theme").forEach(e=>e.classList.remove("active"));
 }
 
-function blend(hex) {
-  const n=parseInt(hex.slice(1),16);
-  const r=(n>>16)&255,g=(n>>8)&255,b=n&255;
-  return `rgb(${Math.round(r*.86)},${Math.round(g*.86)},${Math.round(b*.86)})`;
-}
-
-themes.forEach(t=>{
-  const card=document.createElement("button");
-  card.className="theme";
-  card.dataset.name=t[0];
-  card.innerHTML=`<div class="swatches">
-    <i style="background:${t[1]}"></i>
-    <i style="background:${t[2]}"></i>
-    <i style="background:${t[3]}"></i>
-    <i style="background:${t[4]}"></i>
-    </div><strong>${t[0]}</strong>`;
-  card.addEventListener("click",()=>applyTheme(t));
-  $("themeGrid").appendChild(card);
-});
-
-function updateCustom() {
-  setVars($("bgColor").value,$("accentColor").value,
-    $("textColor").value,$("bubbleColor").value);
-  document.querySelectorAll(".theme").forEach(el=>el.classList.remove("active"));
-}
-["bgColor","accentColor","textColor","bubbleColor"].forEach(id=>{
-  $(id).addEventListener("input",updateCustom);
-});
-
-$("fontSelect").addEventListener("change",e=>{
-  root.style.setProperty("--font",e.target.value);
-});
-$("radiusRange").addEventListener("input",e=>{
-  root.style.setProperty("--radius",e.target.value+"px");
-});
-$("motionToggle").addEventListener("change",e=>{
-  document.body.classList.toggle("no-motion",!e.target.checked);
-});
-
-$("wallpaperInput").addEventListener("change",e=>{
-  const file=e.target.files[0];
+function uploadWallpaper(event){
+  const file=event.target.files[0];
   if(!file)return;
-  if(!file.type.startsWith("image/")) {
-    alert("Please choose an image file.");return;
-  }
-  if(file.size>4*1024*1024) {
-    alert("Please choose an image smaller than 4 MB.");return;
-  }
+  if(file.size>3*1024*1024){notify("Please choose an image smaller than 3 MB.");return;}
   const reader=new FileReader();
-  reader.onload=()=>{
-    wallpaper=reader.result;
-    document.body.style.backgroundImage=
-      `linear-gradient(#0005,#0005),url("${wallpaper}")`;
-    document.body.style.backgroundSize="cover";
-    document.body.style.backgroundAttachment="fixed";
+  reader.onload=e=>{
+    wallpaperData=e.target.result;
+    document.getElementById("preview").style.backgroundImage=
+      `linear-gradient(#0007,#0007),url("${wallpaperData}")`;
+    document.getElementById("preview").style.backgroundSize="cover";
+    notify("Wallpaper applied!");
   };
   reader.readAsDataURL(file);
-});
-$("removeWallpaper").onclick=()=>{
-  wallpaper="";
-  document.body.style.backgroundImage="";
-  $("wallpaperInput").value="";
-};
+}
 
-function getSettings() {
- return {
-  bg:$("bgColor").value,
-  accent:$("accentColor").value,
-  text:$("textColor").value,
-  bubble:$("bubbleColor").value,
-  font:$("fontSelect").value,
-  radius:$("radiusRange").value,
-  wallpaper:wallpaper,
-  motion:$("motionToggle").checked
- };
+function setAnimation(){
+  const choice=document.getElementById("animationChoice").value;
+  document.getElementById("preview").style.animation=
+    choice==="glow"?"glow 2s infinite alternate":
+    choice==="float"?"float 4s ease-in-out infinite":"none";
 }
-function loadSettings(s) {
-  if(!s)return;
-  setVars(s.bg,s.accent,s.text,s.bubble);
-  $("bgColor").value=s.bg;
-  $("accentColor").value=s.accent;
-  $("textColor").value=s.text;
-  $("bubbleColor").value=s.bubble;
-  $("fontSelect").value=s.font;
-  root.style.setProperty("--font",s.font);
-  $("radiusRange").value=s.radius;
-  root.style.setProperty("--radius",s.radius+"px");
-  $("motionToggle").checked=!!s.motion;
-  document.body.classList.toggle("no-motion",!s.motion);
-  wallpaper=s.wallpaper||"";
-  document.body.style.backgroundImage=wallpaper?
-    `linear-gradient(#0005,#0005),url("${wallpaper}")`:"";
-  document.body.style.backgroundSize=wallpaper?"cover":"";
-  document.body.style.backgroundAttachment=wallpaper?"fixed":"";
-  updateCustom();
-}
-$("saveBtn").onclick=()=>{
+const style=document.createElement("style");
+style.textContent=`
+@keyframes glow{from{box-shadow:0 0 5px var(--accent)}to{box-shadow:0 0 28px var(--accent)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+`;
+document.head.appendChild(style);
+
+function saveTheme(){
+  const data=readTheme();
   try{
-    localStorage.setItem("nova4theme",JSON.stringify(getSettings()));
-    alert("Your theme has been saved on this browser!");
-  }catch(e){alert("Could not save. Try removing the wallpaper and saving again.");}
-};
-$("resetBtn").onclick=()=>{
-  loadSettings({
-    bg:"#07110d",accent:"#00ff88",text:"#e7fff1",
-    bubble:"#123b29",font:"Inter,Arial,sans-serif",
-    radius:18,motion:true,wallpaper:""
-  });
-  applyTheme(themes[0]);
-};
-$("exportBtn").onclick=()=>{
-  const blob=new Blob([JSON.stringify(getSettings(),null,2)],{type:"application/json"});
+    localStorage.setItem("nova4-theme",JSON.stringify(data));
+    notify("Theme saved in this browser!");
+  }catch(e){notify("Could not save. Try a smaller wallpaper.");}
+}
+function readTheme(){
+  return {
+    bg:bgColor.value,accent:accentColor.value,text:textColor.value,
+    font:fontChoice.value,radius:roundness.value,
+    animation:animationChoice.value,wallpaper:wallpaperData
+  };
+}
+function loadTheme(d){
+  bgColor.value=d.bg||"#07110c";
+  accentColor.value=d.accent||"#39ff88";
+  textColor.value=d.text||"#eafff0";
+  fontChoice.value=d.font||"Arial,sans-serif";
+  roundness.value=d.radius||18;
+  animationChoice.value=d.animation||"none";
+  wallpaperData=d.wallpaper||"";
+  customize();
+  setAnimation();
+  document.getElementById("preview").style.backgroundImage=
+    wallpaperData?`linear-gradient(#0007,#0007),url("${wallpaperData}")`:"";
+}
+function exportTheme(){
+  const blob=new Blob([JSON.stringify(readTheme(),null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);
   const a=document.createElement("a");
   a.href=url;a.download="nova-theme.json";a.click();
   URL.revokeObjectURL(url);
-};
-$("importBtn").onclick=()=>$("importFile").click();
-$("importFile").addEventListener("change",e=>{
-  const file=e.target.files[0];if(!file)return;
+  notify("Theme exported!");
+}
+function importTheme(event){
+  const file=event.target.files[0];if(!file)return;
   const reader=new FileReader();
   reader.onload=()=>{
-    try{
-      const s=JSON.parse(reader.result);
-      if(!s.bg||!s.accent||!s.text||!s.bubble)throw Error();
-      loadSettings(s);alert("Theme imported!");
-    }catch(err){alert("That theme file is not valid.");}
+    try{loadTheme(JSON.parse(reader.result));notify("Theme imported!");}
+    catch(e){notify("Invalid theme file.");}
   };
   reader.readAsText(file);
-});
-$("randomBtn").onclick=()=>{
-  applyTheme(themes[Math.floor(Math.random()*themes.length)]);
-};
-$("sendBtn").onclick=()=>{
-  const input=$("chatInput"),value=input.value.trim();
-  if(!value)return;
+}
+function toggleMode(){
+  const isLight=bgColor.value.toLowerCase()==="#f4f5f8";
+  bgColor.value=isLight?"#07110c":"#f4f5f8";
+  accentColor.value=isLight?"#39ff88":"#4658db";
+  textColor.value=isLight?"#eafff0":"#171923";
+  customize();
+}
+function resetTheme(){
+  wallpaperData="";
+  document.getElementById("wallpaper").value="";
+  document.getElementById("preview").style.backgroundImage="";
+  document.getElementById("fontChoice").value="Arial,sans-serif";
+  document.getElementById("roundness").value=18;
+  document.getElementById("animationChoice").value="none";
+  applyTheme(0);
+  localStorage.removeItem("nova4-theme");
+  notify("Default theme restored.");
+}
+function sendDemo(){
+  const input=document.getElementById("demoInput");
+  const value=input.value.trim();if(!value)return;
   const msg=document.createElement("div");
   msg.className="message user";msg.textContent=value;
-  $("messages").appendChild(msg);
-  const reply=document.createElement("div");
-  reply.className="message bot";
-  reply.textContent="This is a NOVA 4.0 design preview. Real AI connection is not enabled yet.";
-  $("messages").appendChild(reply);
+  document.getElementById("preview").insertBefore(msg,document.querySelector(".preview-bottom"));
   input.value="";
-};
-$("chatInput").addEventListener("keydown",e=>{
-  if(e.key==="Enter")$("sendBtn").click();
-});
-$("clearChatBtn").onclick=()=>{
-  $("messages").innerHTML='<div class="message bot">Preview chat cleared. Try another design!</div>';
-};
+}
+function notify(message){
+  const toast=document.getElementById("toast");
+  toast.textContent=message;toast.style.display="block";
+  clearTimeout(window.novaToastTimer);
+  window.novaToastTimer=setTimeout(()=>toast.style.display="none",2500);
+}
+const bgColor=document.getElementById("bgColor");
+const accentColor=document.getElementById("accentColor");
+const textColor=document.getElementById("textColor");
+const fontChoice=document.getElementById("fontChoice");
+const roundness=document.getElementById("roundness");
+const animationChoice=document.getElementById("animationChoice");
 
 try{
- const saved=JSON.parse(localStorage.getItem("nova4theme"));
- if(saved)loadSettings(saved);
- else applyTheme(themes[0]);
-}catch(e){applyTheme(themes[0]);}
+  const saved=localStorage.getItem("nova4-theme");
+  if(saved)loadTheme(JSON.parse(saved));
+  else applyTheme(0);
+}catch(e){applyTheme(0);}
 </script>
 </body>
 </html>

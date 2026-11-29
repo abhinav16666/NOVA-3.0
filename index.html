@@ -4,636 +4,742 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA 5.0 | Creative Design Studio</title>
-<meta name="description" content="NOVA 5.0 Creative Studio - design homes, cars, fashion, buildings and more.">
+<title>NOVA 6.0 | AI Design Studio</title>
 
 <style>
 :root {
-  --bg:#080d18;
-  --panel:#111a2b;
-  --panel2:#19243a;
-  --accent:#7c6cff;
-  --text:#f4f5ff;
-  --muted:#9ba8c3;
+  --bg:#080b14;
+  --panel:#111827;
+  --panel2:#151e30;
+  --line:#26334a;
+  --text:#f4f7ff;
+  --muted:#94a3b8;
+  --purple:#8b5cf6;
+  --cyan:#22d3ee;
 }
 *{box-sizing:border-box}
 body{
   margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,Arial,sans-serif;
+  font-family:Inter,Arial,sans-serif;min-height:100vh;
 }
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 header{
-  height:70px;padding:0 5%;display:flex;align-items:center;
-  justify-content:space-between;border-bottom:1px solid #ffffff15;
-  background:#0b1220;position:sticky;top:0;z-index:10;
+  height:72px;padding:0 25px;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--line);
+  background:#0b1020;position:sticky;top:0;z-index:10;
 }
 .logo{font-size:25px;font-weight:900;letter-spacing:3px}
-.logo span{color:var(--accent)}
-.version{font-size:10px;color:var(--muted);letter-spacing:3px}
-.header-actions{display:flex;gap:9px}
-.btn{
-  padding:11px 16px;border:1px solid #ffffff25;border-radius:10px;
-  background:var(--panel2);color:var(--text);
+.logo span{color:var(--cyan)}
+.header-right{display:flex;gap:10px;align-items:center}
+.status{font-size:12px;color:#86efac}
+.pill{
+  border:1px solid var(--line);padding:8px 12px;border-radius:20px;
+  color:var(--muted);font-size:12px;
 }
-.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}
-.btn:hover{filter:brightness(1.15)}
-.hero{text-align:center;padding:45px 15px 30px}
-.hero h1{font-size:clamp(30px,5vw,55px);margin:0 0 12px}
-.hero h1 span{color:var(--accent)}
-.hero p{color:var(--muted);margin:0}
-.layout{
-  max-width:1450px;margin:auto;padding:20px 3%;
-  display:grid;grid-template-columns:245px minmax(0,1fr) 265px;gap:17px;
+main{padding:20px;max-width:1800px;margin:auto}
+.welcome{margin:5px 0 20px}
+.welcome h1{font-size:25px;margin:0 0 7px}
+.welcome p{color:var(--muted);margin:0;font-size:14px}
+.workspace{
+  display:grid;grid-template-columns:minmax(280px, .85fr) minmax(0, 1.8fr);
+  gap:18px;align-items:stretch;
 }
 .panel{
-  background:var(--panel);border:1px solid #ffffff17;
-  border-radius:17px;padding:18px;min-width:0;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:17px;overflow:hidden;min-width:0;
 }
-.panel h2{font-size:17px;margin:0 0 15px}
-.panel h3{font-size:12px;color:var(--muted);margin:22px 0 10px;text-transform:uppercase;letter-spacing:1px}
-.tools{display:grid;gap:8px}
-.tool{
-  display:flex;align-items:center;gap:12px;padding:13px;
-  background:transparent;border:1px solid #ffffff16;
-  border-radius:11px;color:var(--text);text-align:left;
-}
-.tool .emoji{font-size:23px}
-.tool small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
-.tool.active,.tool:hover{border-color:var(--accent);background:#7c6cff18}
-.workspace{min-width:0}
-.workspace-head{
+.panel-head{
   display:flex;align-items:center;justify-content:space-between;
-  gap:10px;flex-wrap:wrap;margin-bottom:13px;
+  padding:17px 18px;border-bottom:1px solid var(--line);
 }
-.workspace-head h2{margin:0;font-size:18px}
-.canvas-wrap{
-  position:relative;height:490px;border-radius:15px;
-  overflow:hidden;background:#dbe3ef;border:1px solid #ffffff25;
+.panel-head h2{font-size:16px;margin:0}
+.panel-head small{color:var(--muted)}
+.ai-body{padding:16px}
+.ai-intro{
+  padding:15px;border-radius:13px;
+  background:linear-gradient(130deg,#25174b,#102c43);
+  border:1px solid #49347a;margin-bottom:14px;
 }
-#scene{display:block;width:100%;height:100%}
-.canvas-label{
-  position:absolute;top:13px;left:13px;background:#101827dd;
-  color:white;padding:9px 12px;border-radius:9px;font-size:12px;
+.ai-intro h3{margin:0 0 6px;font-size:16px}
+.ai-intro p{margin:0;color:#c4c9e4;font-size:12px;line-height:1.6}
+.chat{
+  height:360px;overflow:auto;display:flex;flex-direction:column;
+  gap:12px;padding:5px 2px 15px;
 }
-.canvas-help{
-  position:absolute;bottom:12px;left:12px;background:#101827cc;
-  padding:8px 10px;border-radius:8px;color:white;font-size:11px;
+.message{
+  padding:11px 13px;border-radius:12px;max-width:94%;
+  font-size:13px;line-height:1.6;white-space:pre-wrap;
 }
-.empty{color:var(--muted);font-size:13px;line-height:1.6}
-.control{margin:15px 0}
-.control label{
-  display:flex;justify-content:space-between;gap:8px;
-  color:var(--muted);font-size:12px;margin-bottom:8px;
+.bot{background:#1b2940;border:1px solid #2b3b57;align-self:flex-start}
+.user{background:#443080;align-self:flex-end}
+.chat-label{font-size:10px;color:var(--muted);margin-bottom:4px}
+.chat-input{display:flex;gap:8px;margin-top:8px}
+.chat-input input{
+  flex:1;min-width:0;background:#0a1221;color:white;
+  border:1px solid var(--line);border-radius:10px;padding:12px;
+  outline:none;
 }
-input[type=color]{width:100%;height:39px;border:0;background:none;cursor:pointer}
-input[type=range]{width:100%;accent-color:var(--accent)}
-input[type=text],textarea,select{
-  width:100%;padding:11px;background:#0b1323;color:var(--text);
-  border:1px solid #ffffff25;border-radius:9px;outline:none;
+.primary{
+  background:linear-gradient(100deg,var(--purple),#5b72ed);
+  border:0;color:white;padding:11px 15px;border-radius:10px;
+  font-weight:700;
 }
-textarea{resize:vertical;min-height:100px;line-height:1.5}
-input:focus,textarea:focus,select:focus{border-color:var(--accent)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.actions .btn{font-size:12px}
-.ai-card{
-  margin-top:18px;padding:17px;border-radius:14px;
-  background:linear-gradient(135deg,#35266a,#172d51);
-  border:1px solid #a995ff44;
+.secondary{
+  background:#1a2940;border:1px solid #34445e;color:#dbeafe;
+  padding:10px 12px;border-radius:9px;
 }
-.ai-card h3{margin:0 0 7px;color:white;font-size:15px}
-.ai-card p{font-size:12px;color:#d4d7f5;line-height:1.5}
-.ai-card button{width:100%;margin-top:10px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
-#toast{
-  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
-  background:var(--accent);color:white;padding:12px 18px;
-  border-radius:10px;display:none;z-index:30;font-size:13px;
+.ai-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ai-tools button{font-size:11px}
+.upload-area{
+  border:1px dashed #43516c;border-radius:11px;padding:12px;
+  margin-top:13px;text-align:center;color:var(--muted);font-size:12px;
+}
+.upload-area input{max-width:100%;margin-top:8px}
+#imagePreview{max-width:100%;max-height:150px;margin-top:10px;border-radius:9px;display:none}
+.disclaimer{font-size:10px;color:#8290a8;line-height:1.5;margin-top:12px}
+.studio{display:flex;flex-direction:column}
+.studio-content{padding:16px}
+.categories{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:8px;margin-bottom:14px;
+}
+.category{
+  background:#121d30;border:1px solid var(--line);color:#cbd5e1;
+  padding:11px 5px;border-radius:10px;font-size:11px;
+}
+.category span{display:block;font-size:21px;margin-bottom:5px}
+.category.active{border-color:var(--cyan);background:#123044;color:white}
+.viewer{
+  position:relative;background:
+  radial-gradient(ellipse at 50% 45%,#243b59 0%,#121d30 48%,#090f1c 100%);
+  border:1px solid #2b3b54;border-radius:14px;overflow:hidden;
+  min-height:380px;height:430px;
+}
+#scene{width:100%;height:100%;display:block}
+.viewer-label{
+  position:absolute;top:13px;left:14px;background:#0a1221c9;
+  padding:8px 11px;border-radius:8px;font-size:11px;
+  border:1px solid #34445e;
+}
+.viewer-hint{
+  position:absolute;bottom:12px;left:0;right:0;text-align:center;
+  color:#a9b8ce;font-size:11px;pointer-events:none;
+}
+.viewer-buttons{
+  position:absolute;right:12px;top:12px;display:flex;gap:6px;
+}
+.viewer-buttons button{
+  background:#101a2bdc;color:white;border:1px solid #40516b;
+  border-radius:8px;padding:8px;font-size:11px;
+}
+.controls{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;margin-top:15px;
+}
+.control{
+  background:#111b2c;border:1px solid var(--line);
+  border-radius:11px;padding:12px;min-width:0;
+}
+.control label{display:block;font-size:11px;color:var(--muted);margin-bottom:9px}
+.control input[type=color]{width:100%;height:34px;background:none;border:0}
+.control input[type=range]{width:100%;accent-color:var(--purple)}
+.control select,.control input[type=text]{
+  width:100%;background:#0a1221;color:white;border:1px solid #34445e;
+  padding:9px;border-radius:7px;min-width:0;
+}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.actions button{font-size:12px}
+.studio-note{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5}
+footer{
+  text-align:center;color:#68768e;font-size:11px;padding:25px 10px;
 }
 @media(max-width:1050px){
- .layout{grid-template-columns:220px minmax(0,1fr)}
- .right-panel{grid-column:1/-1}
+  .workspace{grid-template-columns:1fr}
+  .chat{height:260px}
 }
-@media(max-width:700px){
- header{padding:0 15px}
- .version{display:none}
- .layout{grid-template-columns:1fr;padding:12px}
- .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tool{padding:10px}
- .canvas-wrap{height:370px}
- .hero{padding:30px 12px 15px}
- .right-panel{grid-column:auto}
+@media(max-width:650px){
+  header{padding:0 13px;height:62px}
+  .logo{font-size:20px}
+  main{padding:12px}
+  .categories{grid-template-columns:repeat(3,1fr)}
+  .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .viewer{height:330px;min-height:300px}
+  .welcome h1{font-size:21px}
+  .pill{display:none}
 }
 </style>
 </head>
 
 <body>
 <header>
-  <div>
-    <div class="logo">NOVA<span>.</span></div>
-    <div class="version">CREATIVE STUDIO 5.0</div>
-  </div>
-  <div class="header-actions">
-    <button class="btn" onclick="resetDesign()">Reset</button>
-    <button class="btn primary" onclick="exportDesign()">Export</button>
+  <div class="logo">NO<span>V</span>A <span>6.0</span></div>
+  <div class="header-right">
+    <span class="status">● STUDIO READY</span>
+    <span class="pill">AI + 3D DESIGN PLATFORM</span>
   </div>
 </header>
 
-<section class="hero">
-  <h1>Imagine it. <span>Design it.</span></h1>
-  <p>Your creative universe starts here. Build something extraordinary.</p>
-</section>
+<main>
+  <section class="welcome">
+    <h1>Welcome to your creative universe.</h1>
+    <p>Imagine it with AI. Build it in the Design Studio.</p>
+  </section>
 
-<main class="layout">
+  <div class="workspace">
 
-<!-- LEFT: DESIGN CATEGORIES -->
-<aside class="panel">
-  <h2>Creative Studio</h2>
-  <p class="empty">Choose what you want to create.</p>
+    <!-- LEFT: AI PANEL -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>✦ NOVA AI</h2>
+        <small>Creative assistant</small>
+      </div>
 
-  <div class="tools" id="tools">
-    <button class="tool active" data-type="home">
-      <span class="emoji">🏠</span>
-      <span>Home Designer<small>Interiors and houses</small></span>
-    </button>
-    <button class="tool" data-type="car">
-      <span class="emoji">🚗</span>
-      <span>Car Designer<small>Vehicles and styling</small></span>
-    </button>
-    <button class="tool" data-type="fashion">
-      <span class="emoji">👕</span>
-      <span>Fashion Designer<small>Clothing concepts</small></span>
-    </button>
-    <button class="tool" data-type="gaming">
-      <span class="emoji">🎮</span>
-      <span>Gaming Room<small>Gaming setups</small></span>
-    </button>
-    <button class="tool" data-type="building">
-      <span class="emoji">🏢</span>
-      <span>Building Designer<small>Architecture concepts</small></span>
-    </button>
-    <button class="tool" data-type="graphic">
-      <span class="emoji">🎨</span>
-      <span>Graphic Designer<small>Creative compositions</small></span>
-    </button>
+      <div class="ai-body">
+        <div class="ai-intro">
+          <h3>What should we create today?</h3>
+          <p>Describe your dream design. I'll suggest settings that you can apply to the Design Studio.</p>
+        </div>
+
+        <div class="chat" id="chat">
+          <div class="message bot">
+            <div class="chat-label">NOVA AI</div>
+            Hello! Welcome to NOVA 6.0.
+            Try saying: "Design a futuristic black sports car" or "Make a modern blue gaming room".
+          </div>
+        </div>
+
+        <div class="chat-input">
+          <input id="prompt" type="text" placeholder="Describe your dream design...">
+          <button class="primary" id="sendBtn">Send</button>
+        </div>
+
+        <div class="ai-tools">
+          <button class="secondary" id="suggestBtn">✦ Suggest design</button>
+          <button class="secondary" id="imageBtn">▧ Image generation</button>
+        </div>
+
+        <div class="upload-area">
+          <div>Upload a reference design image</div>
+          <input type="file" id="imageUpload" accept="image/*">
+          <img id="imagePreview" alt="Uploaded reference preview">
+        </div>
+
+        <div class="disclaimer">
+          Demo mode: chat suggestions are generated in your browser.
+          Image generation is not connected to an AI image service yet.
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: DESIGN STUDIO -->
+    <section class="panel studio">
+      <div class="panel-head">
+        <h2>◈ DESIGN STUDIO</h2>
+        <small id="designType">Home Designer</small>
+      </div>
+
+      <div class="studio-content">
+        <div class="categories">
+          <button class="category active" data-type="home"><span>🏠</span>Home</button>
+          <button class="category" data-type="car"><span>🚘</span>Car</button>
+          <button class="category" data-type="fashion"><span>👕</span>Fashion</button>
+          <button class="category" data-type="gaming"><span>🎮</span>Gaming</button>
+          <button class="category" data-type="building"><span>🏢</span>Building</button>
+          <button class="category" data-type="graphic"><span>🎨</span>Graphic</button>
+        </div>
+
+        <div class="viewer">
+          <canvas id="scene"></canvas>
+          <div class="viewer-label" id="modelLabel">HOME / 3D PREVIEW</div>
+          <div class="viewer-buttons">
+            <button id="rotateBtn">⟳ Rotate</button>
+            <button id="resetBtn">↺ Reset</button>
+          </div>
+          <div class="viewer-hint">Drag to rotate · Scroll to zoom</div>
+        </div>
+
+        <div class="controls">
+          <div class="control">
+            <label>Design colour</label>
+            <input type="color" id="color" value="#8b5cf6">
+          </div>
+          <div class="control">
+            <label>Background</label>
+            <select id="background">
+              <option value="dark">Midnight</option>
+              <option value="blue">Ocean blue</option>
+              <option value="purple">Purple space</option>
+              <option value="light">Light studio</option>
+            </select>
+          </div>
+          <div class="control">
+            <label>Model size</label>
+            <input type="range" id="size" min="0.6" max="1.8" step="0.1" value="1">
+          </div>
+          <div class="control">
+            <label>Lighting</label>
+            <input type="range" id="lighting" min="0.3" max="2" step="0.1" value="1">
+          </div>
+          <div class="control" style="grid-column:span 2">
+            <label>Design name</label>
+            <input type="text" id="designName" value="My Dream Design" maxlength="45">
+          </div>
+          <div class="control" style="grid-column:span 2">
+            <label>Surface style</label>
+            <select id="surface">
+              <option value="standard">Standard</option>
+              <option value="metal">Metallic</option>
+              <option value="glass">Glass</option>
+              <option value="matte">Matte</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="saveBtn">▣ Save design</button>
+          <button class="secondary" id="exportBtn">↓ Export settings</button>
+          <button class="secondary" id="randomBtn">✦ Surprise me</button>
+        </div>
+        <p class="studio-note">
+          Your preview uses editable 3D concept models. They are creative starting points,
+          not finished engineering or manufacturing models.
+        </p>
+      </div>
+    </section>
   </div>
-
-  <div class="ai-card">
-    <h3>✨ NOVA AI Studio</h3>
-    <p>Describe your idea and prepare a detailed prompt for an AI image generator.</p>
-    <button class="btn primary" onclick="document.getElementById('idea').focus()">Create with AI</button>
-  </div>
-</aside>
-
-<!-- CENTRE: 3D PREVIEW -->
-<section class="workspace">
-  <div class="workspace-head">
-    <h2 id="designTitle">🏠 Home Designer</h2>
-    <span class="empty" id="modelStatus">3D concept preview</span>
-  </div>
-
-  <div class="canvas-wrap">
-    <canvas id="scene"></canvas>
-    <div class="canvas-label" id="canvasLabel">NOVA 3D VIEW</div>
-    <div class="canvas-help">Drag to rotate · Scroll to zoom</div>
-  </div>
-
-  <div class="actions">
-    <button class="btn" onclick="rotateView()">Rotate View</button>
-    <button class="btn" onclick="resetCamera()">Reset Camera</button>
-    <button class="btn" onclick="saveDesign()">Save Design</button>
-    <button class="btn" onclick="exportDesign()">Download Settings</button>
-  </div>
-
-  <div class="panel" style="margin-top:17px">
-    <h2>Design Description</h2>
-    <p class="empty" id="description">
-      Create your dream home. Change its colour and adjust its size.
-    </p>
-  </div>
-</section>
-
-<!-- RIGHT: CUSTOMIZATION -->
-<aside class="panel right-panel">
-  <h2>Customize Design</h2>
-
-  <div class="control">
-    <label>Object colour</label>
-    <input type="color" id="objectColor" value="#7c6cff">
-  </div>
-
-  <div class="control">
-    <label>Background colour</label>
-    <input type="color" id="backgroundColor" value="#dbe3ef">
-  </div>
-
-  <div class="control">
-    <label>Object size <span id="sizeValue">100%</span></label>
-    <input type="range" id="objectSize" min="50" max="160" value="100">
-  </div>
-
-  <div class="control">
-    <label>Lighting</label>
-    <input type="range" id="lighting" min="20" max="150" value="100">
-  </div>
-
-  <div class="control">
-    <label>Design name</label>
-    <input type="text" id="designName" value="My NOVA Creation" maxlength="50">
-  </div>
-
-  <h3>AI Concept Generator</h3>
-  <div class="control">
-    <label>Describe your idea</label>
-    <textarea id="idea" placeholder="Example: A futuristic luxury house with a swimming pool, glass walls and a beautiful garden..."></textarea>
-  </div>
-
-  <div class="control">
-    <label>Style</label>
-    <select id="style">
-      <option>Modern</option>
-      <option>Luxury</option>
-      <option>Futuristic</option>
-      <option>Minimalist</option>
-      <option>Classic</option>
-      <option>Cyberpunk</option>
-      <option>Nature Inspired</option>
-    </select>
-  </div>
-
-  <button class="btn primary" style="width:100%" onclick="generatePrompt()">
-    ✨ Prepare AI Prompt
-  </button>
-
-  <div class="control">
-    <label>Generated prompt</label>
-    <textarea id="generatedPrompt" readonly placeholder="Your AI design prompt will appear here..."></textarea>
-  </div>
-
-  <button class="btn" style="width:100%" onclick="copyPrompt()">Copy AI Prompt</button>
-  <p class="empty" style="margin-top:12px">
-    AI prompt preparation is available here. Actual AI image generation needs a connected AI service.
-  </p>
-</aside>
-
 </main>
 
-<footer>
-  NOVA 5.0 Creative Studio · Designed for imagination
-</footer>
-<div id="toast"></div>
+<footer>NOVA 6.0 · CREATE WITHOUT LIMITS · YOUR IDEAS, YOUR WORLD</footer>
 
-<script type="module">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
-import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js";
+<!-- Three.js classic scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 
-const canvas=document.getElementById("scene");
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+<script>
+(() => {
+"use strict";
 
-const scene=new THREE.Scene();
-scene.background=new THREE.Color("#dbe3ef");
+const $ = id => document.getElementById(id);
+const canvas = $("scene");
+const chat = $("chat");
 
-const camera=new THREE.PerspectiveCamera(42,1,0.1,100);
-camera.position.set(8,7,10);
+let scene, camera, renderer, controls, model;
+let currentType = "home";
+let rotating = false;
+let initialized = false;
 
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;
-controls.target.set(0,1,0);
-
-scene.add(new THREE.HemisphereLight(0xffffff,0x65728c,2));
-
-const sun=new THREE.DirectionalLight(0xffffff,2.5);
-sun.position.set(6,10,7);
-sun.castShadow=true;
-scene.add(sun);
-
-const floorMaterial=new THREE.MeshStandardMaterial({color:"#b9c5d4",roughness:0.9});
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(100,100),floorMaterial);
-floor.rotation.x=-Math.PI/2;
-floor.position.y=-0.03;
-floor.receiveShadow=true;
-scene.add(floor);
-
-const grid=new THREE.GridHelper(30,30,0x8996aa,0xb2bdcc);
-grid.position.y=0.001;
-scene.add(grid);
-
-let model=new THREE.Group();
-scene.add(model);
-let selectedType="home";
-let currentColor="#7c6cff";
-let size=1;
-let lightLevel=1;
-let autoRotate=false;
-
-const descriptions={
- home:"Design a home concept with walls, roof, windows and a door.",
- car:"Customize a vehicle concept with body, wheels and cabin.",
- fashion:"Create a simple 3D fashion mannequin concept.",
- gaming:"Build a gaming room with a desk, monitor and chair.",
- building:"Explore a building concept with floors and windows.",
- graphic:"Create a 3D graphic art composition with geometric shapes."
+const names = {
+  home:"Home Designer",
+  car:"Car Designer",
+  fashion:"Fashion Designer",
+  gaming:"Gaming Room Designer",
+  building:"Building Designer",
+  graphic:"Graphic Designer"
 };
 
-const titles={
- home:"🏠 Home Designer",
- car:"🚗 Car Designer",
- fashion:"👕 Fashion Designer",
- gaming:"🎮 Gaming Room Designer",
- building:"🏢 Building Designer",
- graphic:"🎨 Graphic Designer"
+const backgrounds = {
+  dark:0x101b2c,
+  blue:0x102b48,
+  purple:0x251b43,
+  light:0xcbd5e1
 };
 
-function material(color,roughness=0.55){
- return new THREE.MeshStandardMaterial({color,roughness,metalness:0.12});
+function addMessage(message, who="bot") {
+  const div=document.createElement("div");
+  div.className="message "+who;
+  if(who==="bot"){
+    const label=document.createElement("div");
+    label.className="chat-label";
+    label.textContent="NOVA AI";
+    div.appendChild(label);
+  }
+  div.appendChild(document.createTextNode(message));
+  chat.appendChild(div);
+  chat.scrollTop=chat.scrollHeight;
 }
 
-function addBox(parent,x,y,z,w,h,d,color){
- const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material(color));
- mesh.position.set(x,y,z);
- mesh.castShadow=true;
- mesh.receiveShadow=true;
- parent.add(mesh);
- return mesh;
+function init3D(){
+  if(!window.THREE || !THREE.OrbitControls){
+    $("modelLabel").textContent="3D LIBRARY COULD NOT LOAD";
+    addMessage("The 3D library could not load. Check your internet connection and refresh the page. The rest of the interface should still work.");
+    return;
+  }
+
+  try{
+    scene=new THREE.Scene();
+    scene.background=new THREE.Color(backgrounds.dark);
+
+    camera=new THREE.PerspectiveCamera(45,1,0.1,100);
+    camera.position.set(6,5,8);
+
+    renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    renderer.shadowMap.enabled=true;
+    renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    renderer.outputEncoding=THREE.sRGBEncoding;
+
+    const ambient=new THREE.HemisphereLight(0xffffff,0x334155,1.2);
+    scene.add(ambient);
+
+    const light=new THREE.DirectionalLight(0xffffff,1.5);
+    light.position.set(5,8,6);
+    light.castShadow=true;
+    scene.add(light);
+
+    const floor=new THREE.Mesh(
+      new THREE.PlaneGeometry(200,200),
+      new THREE.MeshStandardMaterial({color:0x182438,roughness:0.85})
+    );
+    floor.rotation.x=-Math.PI/2;
+    floor.position.y=-0.7;
+    floor.receiveShadow=true;
+    scene.add(floor);
+
+    const grid=new THREE.GridHelper(30,30,0x40516a,0x29384e);
+    grid.position.y=-0.68;
+    scene.add(grid);
+
+    controls=new THREE.OrbitControls(camera,renderer.domElement);
+    controls.enableDamping=true;
+    controls.dampingFactor=0.06;
+    controls.target.set(0,0.5,0);
+    controls.minDistance=3;
+    controls.maxDistance=20;
+
+    buildModel("home");
+    resize();
+    window.addEventListener("resize",resize);
+    initialized=true;
+    animate();
+  }catch(error){
+    console.error(error);
+    $("modelLabel").textContent="3D PREVIEW ERROR";
+  }
 }
 
-function addCylinder(parent,x,y,z,r1,r2,h,color,segments=32){
- const mesh=new THREE.Mesh(
-  new THREE.CylinderGeometry(r1,r2,h,segments),
-  material(color)
- );
- mesh.position.set(x,y,z);
- mesh.castShadow=true;
- parent.add(mesh);
- return mesh;
+function resize(){
+  if(!renderer)return;
+  const width=canvas.clientWidth;
+  const height=canvas.clientHeight;
+  if(!width || !height)return;
+  renderer.setSize(width,height,false);
+  camera.aspect=width/height;
+  camera.updateProjectionMatrix();
 }
 
-function addSphere(parent,x,y,z,r,color){
- const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),material(color));
- mesh.position.set(x,y,z);
- mesh.castShadow=true;
- parent.add(mesh);
- return mesh;
+function material(color,style="standard"){
+  const settings={
+    standard:{roughness:0.48,metalness:0.15,transparent:false,opacity:1},
+    metal:{roughness:0.2,metalness:0.85,transparent:false,opacity:1},
+    glass:{roughness:0.08,metalness:0.15,transparent:true,opacity:0.55},
+    matte:{roughness:0.95,metalness:0,transparent:false,opacity:1}
+  }[style] || {};
+  return new THREE.MeshStandardMaterial({color,...settings});
+}
+
+function part(parent,geometry,color,position,scale,style){
+  const mesh=new THREE.Mesh(geometry,material(color,style));
+  mesh.position.set(...position);
+  if(scale)mesh.scale.set(...scale);
+  mesh.castShadow=true;
+  mesh.receiveShadow=true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function box(parent,color,pos,size,style){
+  return part(parent,new THREE.BoxGeometry(...size),color,pos,null,style);
+}
+
+function cylinder(parent,color,pos,radius,height,style){
+  return part(parent,new THREE.CylinderGeometry(radius,radius,height,32),color,pos,null,style);
 }
 
 function clearModel(){
- scene.remove(model);
- model=new THREE.Group();
- scene.add(model);
+  if(!model)return;
+  scene.remove(model);
+  model.traverse(obj=>{
+    if(obj.geometry)obj.geometry.dispose();
+    if(obj.material){
+      if(Array.isArray(obj.material))obj.material.forEach(m=>m.dispose());
+      else obj.material.dispose();
+    }
+  });
 }
 
-function buildHome(){
- const mainColor=currentColor;
- const wall="#eee6d9";
- addBox(model,0,1,0,5,2,4,wall);
- // Roof
- const roof=new THREE.Mesh(
-  new THREE.ConeGeometry(3.5,1.8,4),
-  material(mainColor)
- );
- roof.position.set(0,2.9,0);
- roof.rotation.y=Math.PI/4;
- roof.castShadow=true;
- model.add(roof);
- // Door
- addBox(model,0,0.65,2.02,0.9,1.3,0.08,"#6b4029");
- // Windows
- addBox(model,-1.55,1.25,2.05,0.9,0.75,0.09,"#6fc9ef");
- addBox(model,1.55,1.25,2.05,0.9,0.75,0.09,"#6fc9ef");
- addBox(model,-2.02,1.25,2.1,0.06,0.85,0.12,"#ffffff");
- addBox(model,2.02,1.25,2.1,0.06,0.85,0.12,"#ffffff");
- // Garden
- addBox(model,0,0.04,3.1,6,0.08,1.8,"#4c9b54");
- addSphere(model,-2.8,0.65,2.8,0.55,"#32864b");
- addSphere(model,2.8,0.65,2.8,0.55,"#32864b");
-}
+function buildModel(type){
+  if(!scene)return;
+  clearModel();
+  model=new THREE.Group();
+  scene.add(model);
+  const color=$("color").value;
+  const style=$("surface").value;
+  const accent=0x22d3ee;
+  const dark=0x172238;
+  const white=0xe8edf7;
 
-function buildCar(){
- addBox(model,0,0.75,0,5.3,0.8,2.2,currentColor);
- addBox(model,-0.25,1.35,0,2.7,0.75,1.85,"#a9d9ed");
- // wheels
- for(const x of [-1.7,1.7]){
-  for(const z of [-1.17,1.17]){
-   const wheel=addCylinder(model,x,0.48,z,0.55,0.55,0.25,"#20242b");
-   wheel.rotation.x=Math.PI/2;
-   const hub=addCylinder(model,x,0.48,z*1.01,0.23,0.23,0.27,"#aab4c2");
-   hub.rotation.x=Math.PI/2;
+  if(type==="home"){
+    box(model,color,[0,0.25,0],[3.5,1.8,2.8],style);
+    const roof=part(model,new THREE.ConeGeometry(2.55,1.4,4),0x27364e,[0,1.85,0]);
+    roof.rotation.y=Math.PI/4;
+    box(model,0x27364e,[0,-0.15,1.43],[0.75,1.15,0.08]);
+    box(model,accent,[-1,0.35,1.43],[0.65,0.65,0.09], "glass");
+    box(model,accent,[1,0.35,1.43],[0.65,0.65,0.09],"glass");
+    box(model,white,[-1.05,1.25,1.43],[0.8,0.12,0.08]);
+    box(model,white,[1.05,1.25,1.43],[0.8,0.12,0.08]);
   }
- }
- addBox(model,2.65,0.78,0.72,0.1,0.2,0.25,"#fff2aa");
- addBox(model,2.65,0.78,-0.72,0.1,0.2,0.25,"#fff2aa");
-}
 
-function buildFashion(){
- // Stylized mannequin, not a human likeness
- addCylinder(model,0,1.9,0,0.48,0.6,1.35,currentColor);
- addSphere(model,0,2.9,0,0.38,"#e7bb98");
- // Neck
- addCylinder(model,0,2.55,0,0.13,0.13,0.3,"#d4a582");
- // Arms
- for(const side of [-1,1]){
-  const arm=addCylinder(model,side*0.72,1.95,0,0.14,0.18,1.15,"#d4a582");
-  arm.rotation.z=side*0.18;
-  addCylinder(model,side*0.28,0.75,0,0.17,0.2,1.2,"#33415c");
- }
-}
-
-function buildGaming(){
- addBox(model,0,1.2,0,5,0.25,2.1,"#754b32");
- addBox(model,0,0.58,0,0.2,1.1,0.2,"#404756");
- addBox(model,-0.9,2.25,-0.6,1.7,1.4,0.15,currentColor);
- addBox(model,-0.9,2.25,-0.48,1.48,1.12,0.04,"#152c4d");
- // Screen glow
- addBox(model,-0.9,2.25,-0.44,1.3,0.92,0.02,"#4b91dc");
- // keyboard
- addBox(model,0.9,1.37,0.1,1.2,0.08,0.48,"#343e50");
- // Chair
- addBox(model,0,1.1,2,1.1,1.5,0.3,currentColor);
- addBox(model,0,0.4,2.1,0.85,0.18,0.85,"#343e50");
- addCylinder(model,0,0.05,2,0.12,0.12,0.7,"#858d9c");
-}
-
-function buildBuilding(){
- addBox(model,0,3,0,3.5,6,3.5,"#cbd5e1");
- for(let y=0;y<5;y++){
-  for(let x=-1;x<=1;x++){
-   for(let z of [-1,1]){
-    addBox(model,x*0.95,0.8+y*1.05,z*1.77,0.55,0.65,0.06,currentColor);
-   }
+  if(type==="car"){
+    box(model,color,[0,0.1,0],[3.6,0.55,1.65],style);
+    box(model,color,[0,0.65,-0.05],[1.9,0.7,1.35],style);
+    box(model,0x7dd3fc,[0,0.72,0.64],[1.4,0.43,0.08],"glass");
+    box(model,0x7dd3fc,[0,0.72,-0.69],[1.4,0.43,0.08],"glass");
+    for(const x of [-1.15,1.15]){
+      for(const z of [-0.86,0.86]){
+        cylinder(model,0x111827,[x,-0.27,z],0.39,0.2);
+        const hub=cylinder(model,0xcbd5e1,[x,-0.27,z*1.08],0.18,0.22);
+        hub.rotation.x=Math.PI/2;
+      }
+    }
+    box(model,0xfef08a,[1.78,0.13,0.45],[0.08,0.16,0.25]);
+    box(model,0xfef08a,[1.78,0.13,-0.45],[0.08,0.16,0.25]);
   }
- }
- addBox(model,0,0.1,0,5,0.2,5,"#858d9c");
-}
 
-function buildGraphic(){
- // 3D geometric poster artwork
- addBox(model,0,1.8,0,4.7,3.5,0.18,"#f4f1eb");
- const circle=addCylinder(model,-0.8,2.4,0.18,0.9,0.9,0.08,currentColor,64);
- circle.rotation.x=Math.PI/2;
- const sphere=addSphere(model,0.85,1.8,0.45,0.72,"#ff9c58");
- const bar=addBox(model,0.4,2.7,0.55,0.35,2.1,0.22,"#272a48");
- bar.rotation.z=-0.5;
- const small=addBox(model,-1.1,0.9,0.35,1.5,0.18,0.15,"#e3ba49");
- small.rotation.z=0.2;
-}
+  if(type==="fashion"){
+    cylinder(model,color,[0,0.8,0],0.65,1.6,style);
+    part(model,new THREE.SphereGeometry(0.4,32,24),0xd6a77a,[0,1.95,0]);
+    box(model,color,[-0.78,1.25,0],[0.3,1.1,0.3],style);
+    box(model,color,[0.78,1.25,0],[0.3,1.1,0.3],style);
+    box(model,dark,[-0.3,-0.35,0],[0.35,1.1,0.4]);
+    box(model,dark,[0.3,-0.35,0],[0.35,1.1,0.4]);
+  }
 
-function build(type){
- clearModel();
- const builders={
-  home:buildHome,car:buildCar,fashion:buildFashion,
-  gaming:buildGaming,building:buildBuilding,graphic:buildGraphic
- };
- builders[type]();
- model.scale.setScalar(size);
- document.getElementById("designTitle").textContent=titles[type];
- document.getElementById("description").textContent=descriptions[type];
- document.getElementById("canvasLabel").textContent=type.toUpperCase()+" DESIGN";
-}
+  if(type==="gaming"){
+    box(model,dark,[0,0.3,0],[3.3,1.8,2.5]);
+    box(model,color,[0,1.25,0],[3.4,0.12,2.6]);
+    box(model,0x090d17,[0,0.1,1.3],[1.9,0.85,0.1]);
+    box(model,accent,[0,0.7,1.37],[1.4,0.65,0.08],"glass");
+    box(model,0x0b1220,[0,-0.2,0.8],[2.2,0.18,0.8]);
+    box(model,white,[0,0.0,0.9],[0.75,0.06,0.25]);
+    cylinder(model,color,[-1.1,-0.1,-0.4],0.38,0.65);
+    box(model,accent,[0,0.1,-1.22],[0.6,0.3,0.06]);
+  }
 
-function applyColor(){
- currentColor=document.getElementById("objectColor").value;
- build(selectedType);
-}
-function applySize(){
- size=Number(document.getElementById("objectSize").value)/100;
- document.getElementById("sizeValue").textContent=Math.round(size*100)+"%";
- model.scale.setScalar(size);
-}
-function applyBackground(){
- const color=document.getElementById("backgroundColor").value;
- scene.background=new THREE.Color(color);
- floorMaterial.color.set(color);
-}
-function applyLighting(){
- lightLevel=Number(document.getElementById("lighting").value)/100;
- sun.intensity=2.5*lightLevel;
-}
+  if(type==="building"){
+    box(model,color,[0,0.65,0],[2.6,2.7,2.2],style);
+    for(let y=-0.25;y<1.8;y+=0.65){
+      for(let x of [-0.8,0,0.8]){
+        box(model,accent,[x,y,1.12],[0.48,0.4,0.06],"glass");
+      }
+    }
+    box(model,0x25344b,[0,2.1,0],[2.8,0.18,2.4]);
+    box(model,0x25344b,[0,-0.8,0],[3.3,0.12,2.8]);
+  }
 
-document.querySelectorAll(".tool").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll(".tool").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  selectedType=button.dataset.type;
-  build(selectedType);
- });
-});
+  if(type==="graphic"){
+    box(model,dark,[0,0,0],[3.2,0.15,2.5]);
+    const circle=part(model,new THREE.CylinderGeometry(0.8,0.8,0.1,64),color,[0,0.16,0]);
+    circle.rotation.x=Math.PI/2;
+    const cone=part(model,new THREE.ConeGeometry(0.55,1.2,5),accent,[0.55,0.65,0.1]);
+    cone.rotation.z=-0.4;
+    part(model,new THREE.TorusGeometry(0.9,0.08,12,64),white,[-0.45,0.5,0.1]);
+  }
 
-document.getElementById("objectColor").addEventListener("input",applyColor);
-document.getElementById("objectSize").addEventListener("input",applySize);
-document.getElementById("backgroundColor").addEventListener("input",applyBackground);
-document.getElementById("lighting").addEventListener("input",applyLighting);
-
-function resize(){
- const width=canvas.clientWidth;
- const height=canvas.clientHeight;
- if(!width||!height)return;
- renderer.setSize(width,height,false);
- camera.aspect=width/height;
- camera.updateProjectionMatrix();
+  const size=Number($("size").value);
+  model.scale.setScalar(size);
+  $("modelLabel").textContent=type.toUpperCase()+" / 3D PREVIEW";
 }
-new ResizeObserver(resize).observe(canvas);
-window.addEventListener("resize",resize);
 
 function animate(){
- requestAnimationFrame(animate);
- if(autoRotate)model.rotation.y+=0.004;
- controls.update();
- renderer.render(scene,camera);
+  requestAnimationFrame(animate);
+  if(!renderer)return;
+  if(rotating && model)model.rotation.y+=0.008;
+  controls.update();
+  renderer.render(scene,camera);
 }
-animate();
-build("home");
-resize();
 
-window.rotateView=()=>{
- autoRotate=!autoRotate;
- notify(autoRotate?"Automatic rotation on":"Automatic rotation off");
-};
-window.resetCamera=()=>{
- camera.position.set(8,7,10);
- controls.target.set(0,1,0);
- controls.update();
-};
-window.resetDesign=()=>{
- document.getElementById("objectColor").value="#7c6cff";
- document.getElementById("backgroundColor").value="#dbe3ef";
- document.getElementById("objectSize").value=100;
- document.getElementById("lighting").value=100;
- document.getElementById("designName").value="My NOVA Creation";
- currentColor="#7c6cff";
- size=1;
- applyBackground();
- applyLighting();
- applySize();
- build(selectedType);
- resetCamera();
- notify("Design reset");
-};
+function setType(type){
+  currentType=type;
+  $("designType").textContent=names[type];
+  document.querySelectorAll(".category").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.type===type);
+  });
+  buildModel(type);
+}
 
-function designData(){
- return {
-  platform:"NOVA 5.0",
-  category:selectedType,
-  name:document.getElementById("designName").value,
-  objectColor:document.getElementById("objectColor").value,
-  backgroundColor:document.getElementById("backgroundColor").value,
-  size:document.getElementById("objectSize").value,
-  lighting:document.getElementById("lighting").value,
-  description:document.getElementById("idea").value,
-  style:document.getElementById("style").value,
-  date:new Date().toISOString()
- };
+document.querySelectorAll(".category").forEach(btn=>{
+  btn.addEventListener("click",()=>setType(btn.dataset.type));
+});
+
+$("color").addEventListener("input",()=>buildModel(currentType));
+$("surface").addEventListener("change",()=>buildModel(currentType));
+$("size").addEventListener("input",()=>{
+  if(model)model.scale.setScalar(Number($("size").value));
+});
+$("lighting").addEventListener("input",value=>{
+  if(scene){
+    scene.traverse(obj=>{
+      if(obj.isDirectionalLight)obj.intensity=Number($("lighting").value);
+    });
+  }
+});
+$("background").addEventListener("change",()=>{
+  if(scene)scene.background=new THREE.Color(backgrounds[$("background").value]);
+});
+$("rotateBtn").addEventListener("click",()=>{
+  rotating=!rotating;
+  $("rotateBtn").textContent=rotating?"Ⅱ Pause":"⟳ Rotate";
+});
+$("resetBtn").addEventListener("click",()=>{
+  if(!camera || !controls)return;
+  camera.position.set(6,5,8);
+  controls.target.set(0,0.5,0);
+  controls.update();
+  if(model)model.rotation.set(0,0,0);
+});
+
+function getSettings(){
+  return {
+    name:$("designName").value,
+    type:currentType,
+    color:$("color").value,
+    background:$("background").value,
+    size:$("size").value,
+    lighting:$("lighting").value,
+    surface:$("surface").value,
+    savedAt:new Date().toISOString()
+  };
 }
-window.saveDesign=()=>{
- try{
-  localStorage.setItem("nova5-design",JSON.stringify(designData()));
-  notify("Design saved in this browser!");
- }catch(e){notify("Unable to save design.");}
-};
-window.exportDesign=()=>{
- const data=JSON.stringify(designData(),null,2);
- const blob=new Blob([data],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="nova-design.json";
- a.click();
- URL.revokeObjectURL(url);
- notify("Design settings downloaded!");
-};
-window.generatePrompt=()=>{
- const idea=document.getElementById("idea").value.trim();
- if(!idea){notify("Please describe your design idea first.");return;}
- const prompt=`Create a high-quality ${selectedType} design concept.
-Design idea: ${idea}.
-Visual style: ${document.getElementById("style").value}.
-Main colour: ${document.getElementById("objectColor").value}.
-Make the result visually detailed, realistic, professionally composed,
-with attractive lighting, accurate proportions and a clean presentation.
-Show the complete design clearly.`;
- document.getElementById("generatedPrompt").value=prompt;
- notify("Your AI prompt is ready!");
-};
-window.copyPrompt=async()=>{
- const text=document.getElementById("generatedPrompt").value;
- if(!text){notify("Generate a prompt first.");return;}
- try{
-  await navigator.clipboard.writeText(text);
-  notify("Prompt copied!");
- }catch(e){
-  document.getElementById("generatedPrompt").select();
-  notify("Select and copy the prompt.");
- }
-};
-function notify(message){
- const toast=document.getElementById("toast");
- toast.textContent=message;
- toast.style.display="block";
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>toast.style.display="none",2500);
+
+$("saveBtn").addEventListener("click",()=>{
+  try{
+    localStorage.setItem("novaDesign",JSON.stringify(getSettings()));
+    addMessage("Your design has been saved in this browser. You can return to it on this device.");
+  }catch(e){
+    addMessage("Your browser could not save the design. Try exporting the settings instead.");
+  }
+});
+
+$("exportBtn").addEventListener("click",()=>{
+  const data=JSON.stringify(getSettings(),null,2);
+  const blob=new Blob([data],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="nova-design.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+$("randomBtn").addEventListener("click",()=>{
+  const types=Object.keys(names);
+  const colors=["#8b5cf6","#22d3ee","#f97316","#22c55e","#ec4899","#eab308"];
+  $("color").value=colors[Math.floor(Math.random()*colors.length)];
+  $("size").value=(0.8+Math.random()*0.7).toFixed(1);
+  $("surface").value=["standard","metal","matte"][Math.floor(Math.random()*3)];
+  setType(types[Math.floor(Math.random()*types.length)]);
+  addMessage("Surprise! I've created a new random concept. Change the settings to make it your own.");
+});
+
+function applyPrompt(text){
+  const p=text.toLowerCase();
+  const colorMap=[
+    ["black","#20242c"],["white","#f0f0ed"],["red","#ef4444"],
+    ["blue","#2563eb"],["green","#16a34a"],["purple","#8b5cf6"],
+    ["pink","#ec4899"],["yellow","#eab308"],["orange","#f97316"],
+    ["cyan","#22d3ee"],["silver","#aab5c5"]
+  ];
+  let chosen=null;
+  for(const entry of colorMap){
+    if(p.includes(entry[0])){chosen=entry;break;}
+  }
+
+  const typeMap=[
+    ["car","car"],["vehicle","car"],["home","home"],["house","home"],
+    ["fashion","fashion"],["clothes","fashion"],["shirt","fashion"],
+    ["gaming","gaming"],["game room","gaming"],["building","building"],
+    ["tower","building"],["graphic","graphic"],["poster","graphic"],
+    ["logo","graphic"]
+  ];
+  let chosenType=null;
+  for(const entry of typeMap){
+    if(p.includes(entry[0])){chosenType=entry[1];break;}
+  }
+
+  if(chosen) $("color").value=chosen[1];
+  if(chosenType) setType(chosenType);
+  if(p.includes("metal"))$("surface").value="metal";
+  if(p.includes("glass"))$("surface").value="glass";
+  if(p.includes("matte"))$("surface").value="matte";
+
+  if(chosen || chosenType || p.includes("metal") || p.includes("glass") || p.includes("matte")){
+    buildModel(currentType);
+    return true;
+  }
+  return false;
 }
+
+function sendPrompt(){
+  const input=$("prompt");
+  const text=input.value.trim();
+  if(!text)return;
+  addMessage(text,"user");
+  input.value="";
+
+  setTimeout(()=>{
+    const changed=applyPrompt(text);
+    let response;
+    if(changed){
+      response="I've updated your Design Studio using your description. You can now adjust the colour, size, material and lighting. This is a local demo suggestion, not a live AI-generated design.";
+    }else{
+      response="Interesting idea! Try including a design type (home, car, fashion, gaming room, building or graphic) and a colour (black, white, red, blue, green, purple or pink). I can use those words to update your preview.";
+    }
+    addMessage(response);
+  },250);
+}
+
+$("sendBtn").addEventListener("click",sendPrompt);
+$("prompt").addEventListener("keydown",e=>{
+  if(e.key==="Enter")sendPrompt();
+});
+
+$("suggestBtn").addEventListener("click",()=>{
+  const examples=[
+    "Design a futuristic black sports car",
+    "Create a modern blue home",
+    "Make a purple gaming room",
+    "Create a metallic silver building",
+    "Design a green fashion outfit",
+    "Make a colourful graphic poster"
+  ];
+  const idea=examples[Math.floor(Math.random()*examples.length)];
+  $("prompt").value=idea;
+  sendPrompt();
+});
+
+$("imageBtn").addEventListener("click",()=>{
+  addMessage("Image generation is not connected yet. This button is a placeholder for a future secure AI image-generation service. You can upload a reference image below in the meantime.");
+});
+
+$("imageUpload").addEventListener("change",e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  if(!file.type.startsWith("image/")){
+    addMessage("Please choose an image file.");
+    return;
+  }
+  const reader=new FileReader();
+  reader.onload=()=>{
+    $("imagePreview").src=reader.result;
+    $("imagePreview").style.display="block";
+    addMessage("Your reference image has been loaded into the AI panel. You can use it as inspiration while customizing your design.");
+  };
+  reader.readAsDataURL(file);
+});
+
+init3D();
+})();
 </script>
 </body>
 </html>

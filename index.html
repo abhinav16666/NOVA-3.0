@@ -4,341 +4,379 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA | Digital Playground</title>
-
+<title>NOVA 3.0 AI</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --green:#39ff88;
+  --green2:#00c96b;
+  --bg:#050b08;
+  --muted:#91a99a;
+  --line:rgba(57,255,136,.18);
 }
-
+* {box-sizing:border-box}
 body {
-  font-family: Arial, sans-serif;
-  background: #080b16;
-  color: white;
-  min-height: 100vh;
+  margin:0;
+  background:radial-gradient(circle at 50% -15%,#123c27 0,transparent 42%),var(--bg);
+  color:#eafff0;
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
 }
-
+#matrix {
+  position:fixed;inset:0;width:100%;height:100%;
+  opacity:.15;pointer-events:none;z-index:0;
+}
+.app {
+  position:relative;z-index:1;max-width:1100px;
+  margin:auto;padding:24px 18px 30px;
+  min-height:100vh;display:flex;flex-direction:column;
+}
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 24px 8%;
-  border-bottom: 1px solid #252a40;
+  display:flex;align-items:center;justify-content:space-between;
+  border:1px solid var(--line);background:rgba(6,18,11,.82);
+  backdrop-filter:blur(14px);padding:15px 18px;
+  border-radius:18px;box-shadow:0 0 28px #00ff6610;
 }
-
+.brand {display:flex;align-items:center;gap:12px}
 .logo {
-  font-size: 27px;
-  font-weight: bold;
-  color: #a78bfa;
-  letter-spacing: 3px;
+  width:42px;height:42px;border-radius:13px;
+  display:grid;place-items:center;color:#03150a;
+  font-weight:900;font-size:20px;
+  background:linear-gradient(135deg,#9dffc0,var(--green2));
+  box-shadow:0 0 22px #39ff8866;
 }
-
-header span {
-  color: #a78bfa;
+.brand h1 {font-size:19px;letter-spacing:2px;margin:0}
+.brand small {
+  display:block;color:var(--muted);font-size:10px;
+  letter-spacing:2px;margin-top:4px;
 }
-
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 55px 20px;
+.status {
+  color:var(--green);font-size:12px;
+  border:1px solid var(--line);border-radius:99px;padding:8px 12px;
 }
-
-.hero {
-  text-align: center;
-  margin-bottom: 45px;
+.dot {
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--green);margin-right:7px;
+  box-shadow:0 0 9px var(--green);
 }
-
-.hero h1 {
-  font-size: clamp(38px, 7vw, 65px);
-  margin-bottom: 15px;
+.hero {text-align:center;padding:34px 10px 22px}
+.hero h2 {font-size:clamp(27px,5vw,46px);margin:0 0 10px}
+.hero h2 span {color:var(--green);text-shadow:0 0 22px #39ff8877}
+.hero p {margin:0;color:var(--muted);font-size:14px}
+.layout {
+  display:grid;grid-template-columns:235px 1fr;
+  gap:16px;flex:1;min-height:480px;
 }
-
-.hero h1 span {
-  color: #a78bfa;
+.side,.chat {
+  border:1px solid var(--line);background:rgba(8,19,12,.88);
+  backdrop-filter:blur(14px);border-radius:18px;
+  box-shadow:0 10px 40px #0005;
 }
-
-.hero p {
-  color: #a7abc0;
-  line-height: 1.7;
+.side {padding:16px}
+.side h3 {
+  font-size:11px;color:var(--muted);
+  letter-spacing:2px;margin:5px 0 13px;
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+.newchat,.suggestion {
+  width:100%;text-align:left;color:#dfffea;
+  background:#0d2115;border:1px solid var(--line);
+  padding:12px;border-radius:12px;cursor:pointer;
+  margin-bottom:9px;transition:.2s;
 }
-
-.card {
-  background: #11172a;
-  border: 1px solid #292f49;
-  padding: 25px;
-  border-radius: 18px;
-  transition: 0.2s;
+.newchat:hover,.suggestion:hover {
+  border-color:var(--green);box-shadow:0 0 16px #39ff8822;
+  transform:translateY(-1px);
 }
-
-.card:hover {
-  transform: translateY(-5px);
-  border-color: #8b5cf6;
+.newchat {color:var(--green);font-weight:700}
+.side .note {
+  font-size:11px;color:var(--muted);
+  line-height:1.6;margin-top:18px;
 }
-
-.card h2 {
-  margin-bottom: 15px;
-  font-size: 21px;
+.chat {
+  display:flex;flex-direction:column;
+  min-height:480px;overflow:hidden;
 }
-
-.card p {
-  color: #a7abc0;
-  line-height: 1.6;
-  margin-bottom: 18px;
+.chathead {
+  padding:15px 18px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;
 }
-
-button, select, textarea {
-  font: inherit;
+.chathead strong {font-size:13px;letter-spacing:1px}
+.chathead span {font-size:11px;color:var(--muted)}
+.messages {
+  padding:20px;overflow-y:auto;flex:1;
+  display:flex;flex-direction:column;gap:15px;max-height:520px;
 }
-
-button {
-  background: #8b5cf6;
-  border: none;
-  color: white;
-  padding: 12px 18px;
-  border-radius: 9px;
-  cursor: pointer;
-  font-weight: bold;
+.welcome {text-align:center;margin:auto;max-width:440px;padding:20px}
+.orb {
+  width:76px;height:76px;margin:0 auto 18px;border-radius:50%;
+  border:1px solid #39ff8877;
+  background:radial-gradient(circle,#39ff8844,#07130b 68%);
+  display:grid;place-items:center;color:var(--green);
+  font-size:30px;box-shadow:0 0 32px #39ff8833;
+  animation:pulse 3s infinite;
 }
-
-button:hover {
-  background: #7042db;
+.welcome h3 {margin:0 0 8px;font-size:21px}
+.welcome p {color:var(--muted);font-size:13px;line-height:1.6}
+@keyframes pulse {
+  50% {box-shadow:0 0 42px #39ff8866;transform:scale(1.04)}
 }
-
-select, textarea {
-  width: 100%;
-  padding: 12px;
-  background: #080b16;
-  color: white;
-  border: 1px solid #353b56;
-  border-radius: 9px;
-  margin-bottom: 14px;
+.msg {
+  max-width:82%;padding:12px 14px;border-radius:14px;
+  font-size:14px;line-height:1.55;white-space:pre-wrap;
+  overflow-wrap:anywhere;animation:rise .2s ease;
 }
-
-textarea {
-  min-height: 110px;
-  resize: vertical;
+.msg.user {
+  align-self:flex-end;background:linear-gradient(135deg,#124c2b,#0c3520);
+  border:1px solid #39ff8844;
 }
-
-.result {
-  background: #1a2040;
-  padding: 15px;
-  border-radius: 10px;
-  margin-top: 16px;
-  line-height: 1.6;
-  color: #ddd6fe;
-  min-height: 55px;
-  overflow-wrap: anywhere;
+.msg.bot {
+  align-self:flex-start;background:#0d1c13;border:1px solid var(--line);
 }
-
+@keyframes rise {
+  from {opacity:0;transform:translateY(7px)}
+  to {opacity:1;transform:translateY(0)}
+}
+.composer {
+  border-top:1px solid var(--line);padding:14px;
+  display:flex;gap:10px;background:#07110b;
+}
+.composer input {
+  flex:1;min-width:0;background:#0b1c11;
+  border:1px solid var(--line);outline:none;color:#effff4;
+  padding:14px 15px;border-radius:12px;font-size:14px;
+}
+.composer input:focus {
+  border-color:var(--green);box-shadow:0 0 0 3px #39ff8817;
+}
+.send {
+  border:0;border-radius:12px;
+  background:linear-gradient(135deg,#80ffad,#18c76a);
+  color:#03150a;font-weight:900;padding:0 22px;
+  cursor:pointer;box-shadow:0 0 20px #39ff8833;
+}
+.send:hover {filter:brightness(1.1)}
+.send:disabled {opacity:.5;cursor:not-allowed}
 footer {
-  text-align: center;
-  padding: 30px;
-  color: #777f9e;
-  border-top: 1px solid #252a40;
-  margin-top: 40px;
+  text-align:center;color:#668272;font-size:11px;padding:17px 0 0;
 }
-
-.small {
-  color: #a7abc0;
-  font-size: 13px;
-  margin-top: 12px;
+.typing {
+  color:var(--green);font-size:12px;padding:0 20px 10px;
+  display:none;
+}
+@media(max-width:700px) {
+  .layout {grid-template-columns:1fr}
+  .side {order:2}
+  .chat {min-height:440px}
+  .side {padding:12px}
+  .side .suggestions {
+    display:grid;grid-template-columns:1fr 1fr;gap:7px;
+  }
+  .suggestion {margin:0}
+  .hero {padding:26px 5px 18px}
+  .messages {padding:14px}
+  .msg {max-width:94%}
+  .status {font-size:10px;padding:7px 9px}
 }
 </style>
 </head>
 
 <body>
+<canvas id="matrix"></canvas>
 
+<div class="app">
 <header>
-  <div class="logo">NOVA<span>.</span></div>
-  <div>YOUR DIGITAL PLAYGROUND</div>
+  <div class="brand">
+    <div class="logo">N</div>
+    <div>
+      <h1>NOVA 3.0</h1>
+      <small>INTELLIGENCE • REIMAGINED</small>
+    </div>
+  </div>
+  <div class="status"><i class="dot"></i>SYSTEM ONLINE</div>
 </header>
 
-<main>
-
 <section class="hero">
-  <h1>Think Beyond <span>Limits.</span></h1>
-  <p>
-    Welcome to NOVA. A place to explore ideas,
-    create projects and challenge your creativity.
-  </p>
+  <h2>Welcome to <span>NOVA AI</span></h2>
+  <p>Your futuristic assistant interface. Ask a question to get started.</p>
 </section>
 
-<section class="grid">
+<main class="layout">
+<aside class="side">
+  <h3>WORKSPACE</h3>
+  <button class="newchat" id="newChat">＋ New conversation</button>
 
-  <div class="card">
-    <h2>🚀 Idea Generator</h2>
-    <p>Discover a new technology project idea.</p>
+  <h3 style="margin-top:23px">TRY ASKING</h3>
+  <div class="suggestions">
+    <button class="suggestion">Explain Python loops</button>
+    <button class="suggestion">Give me a study plan</button>
+    <button class="suggestion">Write a short story</button>
+    <button class="suggestion">What can you do?</button>
+  </div>
 
-    <select id="category">
-      <option value="all">All categories</option>
-      <option value="web">Web development</option>
-      <option value="tech">Technology</option>
-      <option value="creative">Creative projects</option>
-    </select>
+  <p class="note">
+    This GitHub Pages version is a front-end demo.
+    It does not connect to a live AI service yet.
+  </p>
+</aside>
 
-    <button onclick="generateIdea()">Generate Idea</button>
+<section class="chat">
+  <div class="chathead">
+    <strong>◈ NOVA CHAT</strong>
+    <span>LOCAL DEMO MODE</span>
+  </div>
 
-    <div class="result" id="idea">
-      Your next big idea will appear here.
+  <div class="messages" id="messages">
+    <div class="welcome" id="welcome">
+      <div class="orb">✦</div>
+      <h3>How can I help you today?</h3>
+      <p>
+        Type a message below, or choose one of the suggested prompts.
+        This demo can answer a few basic topics locally.
+      </p>
     </div>
-
-    <button onclick="saveIdea()">☆ Save Idea</button>
   </div>
 
-  <div class="card">
-    <h2>🎯 Daily Challenge</h2>
-    <p>Get a small challenge to improve your skills.</p>
-
-    <button onclick="newChallenge()">New Challenge</button>
-
-    <div class="result" id="challenge">
-      Ready for a challenge?
-    </div>
+  <div class="typing" id="typing">
+    NOVA is thinking<span>...</span>
   </div>
 
-  <div class="card">
-    <h2>📝 Quick Notes</h2>
-    <p>Write down your ideas. They stay saved in this browser.</p>
-
-    <textarea id="notes" placeholder="Write your ideas here..."></textarea>
-
-    <button onclick="saveNotes()">Save Notes</button>
-    <div class="small" id="noteStatus">Your notes are stored locally.</div>
-  </div>
-
-  <div class="card">
-    <h2>⭐ My Collection</h2>
-    <p>Your saved project ideas appear here.</p>
-
-    <div class="result" id="saved">
-      No saved ideas yet.
-    </div>
-
-    <button onclick="clearIdeas()">Clear Collection</button>
-  </div>
-
+  <form class="composer" id="form">
+    <input id="prompt" autocomplete="off" maxlength="1000"
+      placeholder="Message NOVA..." aria-label="Message NOVA">
+    <button class="send" id="send" type="submit">SEND ↗</button>
+  </form>
 </section>
 </main>
 
 <footer>
-  <p>Made with creativity and code.</p>
-  <p class="small">NOVA © 2026 | Explore. Create. Innovate.</p>
+  © 2026 NOVA 3.0 • MATRIX GREEN EDITION • DEMO VERSION
 </footer>
+</div>
 
 <script>
-const ideas = {
-  web: [
-    "Build a website where people share creative inventions.",
-    "Create a personal productivity dashboard.",
-    "Build a website for discovering new learning resources.",
-    "Create an interactive virtual museum."
-  ],
-  tech: [
-    "Build a desktop voice assistant.",
-    "Create a smart home dashboard simulator.",
-    "Build a cybersecurity learning game.",
-    "Create a digital study planner."
-  ],
-  creative: [
-    "Create a 3D dream car configurator.",
-    "Build a virtual planet explorer.",
-    "Create a digital art gallery.",
-    "Build a futuristic personal portfolio."
-  ]
-};
+// Matrix-style animated background
+const canvas=document.getElementById('matrix');
+const ctx=canvas.getContext('2d');
+let cols,drops;
 
-const challenges = [
-  "Create a simple calculator using JavaScript.",
-  "Design a futuristic login page.",
-  "Build a website with three interactive buttons.",
-  "Learn five new HTML tags.",
-  "Create a digital clock.",
-  "Design your own personal portfolio.",
-  "Make a responsive navigation menu."
-];
+function resize(){
+  canvas.width=innerWidth;
+  canvas.height=innerHeight;
+  cols=Math.floor(canvas.width/18);
+  drops=Array(cols).fill(1);
+}
+resize();
+addEventListener('resize',resize);
 
-let currentIdea = "";
+function rain(){
+  ctx.fillStyle='rgba(5,11,8,0.09)';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#39ff88';
+  ctx.font='14px monospace';
 
-function generateIdea() {
-  const category = document.getElementById("category").value;
-  let list = [];
+  for(let i=0;i<drops.length;i++){
+    const t=String.fromCharCode(0x30A0+Math.random()*96);
+    ctx.fillText(t,i*18,drops[i]*18);
 
-  if (category === "all") {
-    list = Object.values(ideas).flat();
-  } else {
-    list = ideas[category];
+    if(drops[i]*18>canvas.height && Math.random()>.975){
+      drops[i]=0;
+    }
+    drops[i]++;
+  }
+  requestAnimationFrame(rain);
+}
+rain();
+
+// Chat interface
+const form=document.getElementById('form');
+const input=document.getElementById('prompt');
+const messages=document.getElementById('messages');
+const typing=document.getElementById('typing');
+const send=document.getElementById('send');
+
+let welcome=document.getElementById('welcome');
+
+function addMessage(text,who){
+  if(welcome){
+    welcome.remove();
+    welcome=null;
   }
 
-  currentIdea = list[Math.floor(Math.random() * list.length)];
-
-  document.getElementById("idea").textContent = currentIdea;
+  const div=document.createElement('div');
+  div.className='msg '+who;
+  div.textContent=text;
+  messages.appendChild(div);
+  messages.scrollTop=messages.scrollHeight;
 }
 
-function newChallenge() {
-  const challenge =
-    challenges[Math.floor(Math.random() * challenges.length)];
+// Local demo responses (not live AI)
+function localReply(q){
+  const s=q.toLowerCase();
 
-  document.getElementById("challenge").textContent = challenge;
-}
-
-function saveIdea() {
-  if (!currentIdea) {
-    alert("Generate an idea first!");
-    return;
+  if(s.includes('python') || s.includes('loop')){
+    return 'Python loops repeat instructions. A for loop is useful when you know how many times to repeat, while a while loop repeats as long as a condition is true. Example: for i in range(5): print(i)';
   }
 
-  let saved = JSON.parse(localStorage.getItem("novaIdeas") || "[]");
-
-  if (!saved.includes(currentIdea)) {
-    saved.push(currentIdea);
-    localStorage.setItem("novaIdeas", JSON.stringify(saved));
+  if(s.includes('study') || s.includes('plan')){
+    return 'Try this simple study plan: 1) Choose one topic. 2) Study for 25 minutes. 3) Take a 5-minute break. 4) Practise questions for 15 minutes. 5) Review what you learned.';
   }
 
-  showIdeas();
-}
-
-function showIdeas() {
-  const saved = JSON.parse(localStorage.getItem("novaIdeas") || "[]");
-
-  document.getElementById("saved").textContent =
-    saved.length ? saved.map((idea, i) => (i + 1) + ". " + idea).join("\n\n")
-    : "No saved ideas yet.";
-}
-
-function clearIdeas() {
-  if (confirm("Clear all saved ideas?")) {
-    localStorage.removeItem("novaIdeas");
-    showIdeas();
+  if(s.includes('story')){
+    return 'Here is a tiny story idea: A student discovers a quiet computer program that helps organize a school science project. Together, they turn a confusing idea into a clear presentation.';
   }
+
+  if(s.includes('what can you do') || s.includes('help')){
+    return 'I am the NOVA 3.0 interface demo. I can demonstrate the chat experience and answer a few built-in sample topics. A secure backend is needed for real AI conversations.';
+  }
+
+  if(s.includes('hello') || s.includes('hi')){
+    return 'Hello! Welcome to NOVA 3.0. What would you like to explore today?';
+  }
+
+  return 'Thanks for your message! The NOVA chat interface is working, but this version is running in local demo mode and does not have a live AI connection. To receive real AI answers, NOVA needs a secure server-side backend. Never place an API key in this public HTML file.';
 }
 
-function saveNotes() {
-  localStorage.setItem(
-    "novaNotes",
-    document.getElementById("notes").value
-  );
+// Send message
+form.addEventListener('submit',e=>{
+  e.preventDefault();
 
-  document.getElementById("noteStatus").textContent =
-    "Notes saved successfully!";
-}
+  const q=input.value.trim();
+  if(!q)return;
 
-function loadNotes() {
-  document.getElementById("notes").value =
-    localStorage.getItem("novaNotes") || "";
+  addMessage(q,'user');
+  input.value='';
+  send.disabled=true;
+  typing.style.display='block';
 
-  showIdeas();
-}
+  setTimeout(()=>{
+    typing.style.display='none';
+    addMessage(localReply(q),'bot');
+    send.disabled=false;
+    input.focus();
+  },650);
+});
 
-loadNotes();
+// Suggested prompts
+document.querySelectorAll('.suggestion').forEach(button=>{
+  button.addEventListener('click',()=>{
+    input.value=button.textContent;
+    form.requestSubmit();
+  });
+});
+
+// New conversation
+document.getElementById('newChat').addEventListener('click',()=>{
+  messages.innerHTML=`
+    <div class="welcome" id="welcome">
+      <div class="orb">✦</div>
+      <h3>How can I help you today?</h3>
+      <p>Type a message below, or choose one of the suggested prompts.</p>
+    </div>`;
+
+  welcome=document.getElementById('welcome');
+  input.value='';
+  input.focus();
+});
 </script>
-
 </body>
 </html>

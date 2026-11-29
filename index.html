@@ -232,7 +232,7 @@ footer{
 
         <div class="upload-area">
           <div>Upload a home photo (JPG, PNG or WEBP · max 10 MB)</div>
-          <input type="file" id="imageUpload" accept="image/jpeg,image/png,image/webp">
+          <input type="file" id="imageUpload" accept="image/jpeg,image/png">
           <img id="imagePreview" alt="Uploaded reference preview">
         </div>
 
@@ -245,10 +245,7 @@ footer{
           <select id="photoStyle"><option>Modern</option><option>Minimalist</option><option>Luxury</option><option>Traditional Indian</option><option>Scandinavian</option><option>Industrial</option><option>Contemporary</option></select>
           <label for="photoPrompt">Describe exactly what to change</label>
           <textarea id="photoPrompt" maxlength="700" placeholder="Example: Make the living room modern with warm wooden flooring, cream walls, soft lighting and a larger window."></textarea>
-          <label for="apiBase">NOVA API address (provided during setup)</label>
-          <input id="apiBase" type="url" placeholder="https://your-private-api.example.com">
-          <label for="accessCode">Private beta access code</label>
-          <input id="accessCode" type="password" autocomplete="off" placeholder="Enter the private code">
+          
           <button class="primary" id="editPhotoBtn" type="button">✦ Customize my photo</button>
           <div id="editStatus" role="status" aria-live="polite"></div>
           <div id="resultWrap" hidden>
@@ -258,8 +255,8 @@ footer{
         </div>
 
         <div class="disclaimer">
-          NOVA private beta. AI image editing requires a separately hosted API and paid image-generation usage.
-          Never put an OpenAI API key in this page or in GitHub.
+          NOVA free AI beta. Photo edits use Cloudflare Workers AI's beta image-to-image model.
+          Results may vary, and daily free usage limits apply.
         </div>
 
       </div>
@@ -761,39 +758,42 @@ let latestEditedImage = null;
 $("imageUpload").addEventListener("change",e=>{
   selectedPhoto = e.target.files && e.target.files[0] ? e.target.files[0] : null;
   $("resultWrap").hidden = true;
-  latestEditedImage = null;
+  if(latestEditedImage){URL.revokeObjectURL(latestEditedImage);latestEditedImage=null;}
 });
 $("editPhotoBtn").addEventListener("click",async()=>{
   const status=$("editStatus"), button=$("editPhotoBtn");
-  const apiBase=$("apiBase").value.trim().replace(/\/$/,"");
-  const accessCode=$("accessCode").value;
   const prompt=$("photoPrompt").value.trim();
   if(!selectedPhoto){status.textContent="Please upload a home photo first.";return;}
-  if(!apiBase || !(apiBase.startsWith("https://") || apiBase.startsWith("http://"))){status.textContent="Enter the API address from the setup instructions.";return;}
-  if(!accessCode){status.textContent="Enter the private beta access code.";return;}
+  if(!["image/jpeg","image/png"].includes(selectedPhoto.type)){status.textContent="Please choose a JPG or PNG photo.";return;}
+  if(selectedPhoto.size>5*1024*1024){status.textContent="Please choose an image smaller than 5 MB.";return;}
   if(!prompt){status.textContent="Describe the changes you want to make.";return;}
-  if(selectedPhoto.size>10*1024*1024){status.textContent="Please choose an image smaller than 10 MB.";return;}
   const form=new FormData();
-  form.append("image",selectedPhoto); form.append("prompt",prompt);
-  form.append("roomType",$("roomType").value); form.append("style",$("photoStyle").value);
-  button.disabled=true; button.textContent="Creating your design…";
-  status.textContent="Sending your photo to NOVA. This may take a little while.";
+  form.append("image",selectedPhoto);form.append("prompt",prompt);
+  form.append("roomType",$("roomType").value);form.append("style",$("photoStyle").value);
+  button.disabled=true;button.textContent="Creating your design…";
+  status.textContent="NOVA is editing your photo. Free AI models may take a little while.";
   $("resultWrap").hidden=true;
   try{
-    const response=await fetch(apiBase+"/api/edit",{method:"POST",headers:{"X-NOVA-ACCESS-CODE":accessCode},body:form});
-    const data=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(data.error||"The edit request failed.");
-    if(typeof data.image!=="string" || !data.image.startsWith("data:image/"))throw new Error("The server returned an invalid image.");
-    latestEditedImage=data.image; $("resultImage").src=latestEditedImage; $("resultWrap").hidden=false;
-    status.textContent="Your redesigned concept is ready. Review it before using it for real construction decisions.";
+    const response=await fetch("/api/edit",{method:"POST",body:form});
+    if(!response.ok){
+      const data=await response.json().catch(()=>({}));
+      throw new Error(data.error||"The edit request failed. Try again later.");
+    }
+    const contentType=response.headers.get("content-type")||"";
+    if(!contentType.startsWith("image/"))throw new Error("The AI service returned an unexpected response.");
+    const blob=await response.blob();
+    if(latestEditedImage)URL.revokeObjectURL(latestEditedImage);
+    latestEditedImage=URL.createObjectURL(blob);
+    $("resultImage").src=latestEditedImage;$("resultWrap").hidden=false;
+    status.textContent="Your design concept is ready. Review it before making real construction decisions.";
     addMessage("Your photo-based design concept is ready. Scroll down in the AI panel to view and download it.");
-  }catch(error){status.textContent=error.message||"Could not connect to NOVA. Check the API address and try again.";}
+  }catch(error){status.textContent=error.message||"Could not connect to NOVA. Please try again.";}
   finally{button.disabled=false;button.textContent="✦ Customize my photo";}
 });
 $("downloadResultBtn").addEventListener("click",()=>{
   if(!latestEditedImage)return;
-  const a=document.createElement("a"); a.href=latestEditedImage; a.download="nova-home-design.png";
-  document.body.appendChild(a); a.click(); a.remove();
+  const a=document.createElement("a");a.href=latestEditedImage;a.download="nova-home-design.png";
+  document.body.appendChild(a);a.click();a.remove();
 });
 $("imageUpload").addEventListener("change",e=>{
   const file=e.target.files[0];

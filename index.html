@@ -4,375 +4,636 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="NOVA 4.0 Theme Studio - Customize your own AI workspace.">
-<title>NOVA 4.0 | Ultimate Theme Studio</title>
+<title>NOVA 5.0 | Creative Design Studio</title>
+<meta name="description" content="NOVA 5.0 Creative Studio - design homes, cars, fashion, buildings and more.">
+
 <style>
 :root {
-  --bg:#07110c;
-  --panel:#101d15;
-  --accent:#39ff88;
-  --text:#eafff0;
-  --muted:#91a99a;
-  --bubble:#183c27;
-  --radius:18px;
+  --bg:#080d18;
+  --panel:#111a2b;
+  --panel2:#19243a;
+  --accent:#7c6cff;
+  --text:#f4f5ff;
+  --muted:#9ba8c3;
 }
 *{box-sizing:border-box}
 body{
   margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;min-height:100vh;
-  transition:background .3s,color .3s;
+  font-family:Inter,Arial,sans-serif;
 }
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
 header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:18px 5%;border-bottom:1px solid #ffffff20;
-  background:var(--panel);position:sticky;top:0;z-index:5;
+  height:70px;padding:0 5%;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid #ffffff15;
+  background:#0b1220;position:sticky;top:0;z-index:10;
 }
-.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:var(--accent)}
-.logo span{font-size:11px;display:block;letter-spacing:5px}
-button,select,input{font:inherit}
-button{
-  cursor:pointer;border:1px solid var(--accent);color:var(--accent);
-  background:transparent;padding:10px 15px;border-radius:10px;
-  transition:.2s;
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--accent)}
+.version{font-size:10px;color:var(--muted);letter-spacing:3px}
+.header-actions{display:flex;gap:9px}
+.btn{
+  padding:11px 16px;border:1px solid #ffffff25;border-radius:10px;
+  background:var(--panel2);color:var(--text);
 }
-button:hover{background:var(--accent);color:#061009}
-main{
-  max-width:1300px;margin:auto;padding:28px 4%;
-  display:grid;grid-template-columns:270px 1fr;gap:24px;
+.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.btn:hover{filter:brightness(1.15)}
+.hero{text-align:center;padding:45px 15px 30px}
+.hero h1{font-size:clamp(30px,5vw,55px);margin:0 0 12px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);margin:0}
+.layout{
+  max-width:1450px;margin:auto;padding:20px 3%;
+  display:grid;grid-template-columns:245px minmax(0,1fr) 265px;gap:17px;
 }
-aside,.workspace,.preview{
-  background:var(--panel);border:1px solid #ffffff20;
-  border-radius:var(--radius);padding:20px;
+.panel{
+  background:var(--panel);border:1px solid #ffffff17;
+  border-radius:17px;padding:18px;min-width:0;
 }
-h2{font-size:19px;margin-top:0}
-h3{font-size:15px;color:var(--muted);margin-top:24px}
-.theme-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.theme{
-  padding:12px 7px;border:1px solid #ffffff25;
-  border-radius:10px;text-align:center;font-size:12px;
-  cursor:pointer;background:#ffffff08;
+.panel h2{font-size:17px;margin:0 0 15px}
+.panel h3{font-size:12px;color:var(--muted);margin:22px 0 10px;text-transform:uppercase;letter-spacing:1px}
+.tools{display:grid;gap:8px}
+.tool{
+  display:flex;align-items:center;gap:12px;padding:13px;
+  background:transparent;border:1px solid #ffffff16;
+  border-radius:11px;color:var(--text);text-align:left;
 }
-.theme:hover,.theme.active{border-color:var(--accent);background:#ffffff18}
-.dot{
-  width:22px;height:22px;border-radius:50%;margin:0 auto 7px;
-  border:1px solid #ffffff55;
-}
-.control{margin:13px 0}
-.control label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
-input[type=color]{width:100%;height:38px;background:transparent;border:0;cursor:pointer}
-input[type=range],select,input[type=text]{width:100%}
-select,input[type=text]{
-  padding:10px;background:var(--bg);color:var(--text);
-  border:1px solid #ffffff30;border-radius:8px;
-}
-input[type=file]{width:100%;font-size:12px}
+.tool .emoji{font-size:23px}
+.tool small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.tool.active,.tool:hover{border-color:var(--accent);background:#7c6cff18}
 .workspace{min-width:0}
-.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.preview{
-  margin-top:20px;min-height:390px;
-  background:var(--bg);display:flex;flex-direction:column;
-  gap:15px;overflow:hidden;
+.workspace-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;flex-wrap:wrap;margin-bottom:13px;
 }
-.preview-title{color:var(--accent);font-size:24px;font-weight:bold}
-.message{
-  padding:14px 17px;border-radius:var(--radius);
-  background:var(--bubble);max-width:85%;line-height:1.5;
+.workspace-head h2{margin:0;font-size:18px}
+.canvas-wrap{
+  position:relative;height:490px;border-radius:15px;
+  overflow:hidden;background:#dbe3ef;border:1px solid #ffffff25;
 }
-.message.user{align-self:flex-end;background:var(--accent);color:#07110c}
-.message.ai{align-self:flex-start}
-.preview-bottom{margin-top:auto;display:flex;gap:8px}
-.preview-bottom input{
-  flex:1;min-width:0;padding:13px;border-radius:12px;
-  border:1px solid #ffffff30;background:var(--panel);color:var(--text);
+#scene{display:block;width:100%;height:100%}
+.canvas-label{
+  position:absolute;top:13px;left:13px;background:#101827dd;
+  color:white;padding:9px 12px;border-radius:9px;font-size:12px;
 }
-.status{font-size:12px;color:var(--muted)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
- background:var(--accent);color:#07110c;padding:12px 20px;
- border-radius:10px;display:none;z-index:10}
-@media(max-width:800px){
- main{grid-template-columns:1fr;padding:15px}
- header{padding:15px}
- .theme-list{grid-template-columns:repeat(3,1fr)}
+.canvas-help{
+  position:absolute;bottom:12px;left:12px;background:#101827cc;
+  padding:8px 10px;border-radius:8px;color:white;font-size:11px;
 }
-@media(max-width:420px){
- .theme-list{grid-template-columns:repeat(2,1fr)}
+.empty{color:var(--muted);font-size:13px;line-height:1.6}
+.control{margin:15px 0}
+.control label{
+  display:flex;justify-content:space-between;gap:8px;
+  color:var(--muted);font-size:12px;margin-bottom:8px;
+}
+input[type=color]{width:100%;height:39px;border:0;background:none;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=text],textarea,select{
+  width:100%;padding:11px;background:#0b1323;color:var(--text);
+  border:1px solid #ffffff25;border-radius:9px;outline:none;
+}
+textarea{resize:vertical;min-height:100px;line-height:1.5}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.actions .btn{font-size:12px}
+.ai-card{
+  margin-top:18px;padding:17px;border-radius:14px;
+  background:linear-gradient(135deg,#35266a,#172d51);
+  border:1px solid #a995ff44;
+}
+.ai-card h3{margin:0 0 7px;color:white;font-size:15px}
+.ai-card p{font-size:12px;color:#d4d7f5;line-height:1.5}
+.ai-card button{width:100%;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
+#toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:var(--accent);color:white;padding:12px 18px;
+  border-radius:10px;display:none;z-index:30;font-size:13px;
+}
+@media(max-width:1050px){
+ .layout{grid-template-columns:220px minmax(0,1fr)}
+ .right-panel{grid-column:1/-1}
+}
+@media(max-width:700px){
+ header{padding:0 15px}
+ .version{display:none}
+ .layout{grid-template-columns:1fr;padding:12px}
+ .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tool{padding:10px}
+ .canvas-wrap{height:370px}
+ .hero{padding:30px 12px 15px}
+ .right-panel{grid-column:auto}
 }
 </style>
 </head>
+
 <body>
 <header>
-  <div class="logo">NOVA <span>VERSION 4.0</span></div>
-  <button onclick="resetTheme()">Reset Theme</button>
+  <div>
+    <div class="logo">NOVA<span>.</span></div>
+    <div class="version">CREATIVE STUDIO 5.0</div>
+  </div>
+  <div class="header-actions">
+    <button class="btn" onclick="resetDesign()">Reset</button>
+    <button class="btn primary" onclick="exportDesign()">Export</button>
+  </div>
 </header>
 
-<main>
-<aside>
-  <h2>🎨 Theme Studio</h2>
-  <p class="status">Choose a theme and make NOVA yours.</p>
-  <h3>24 READY-MADE THEMES</h3>
-  <div class="theme-list" id="themes"></div>
+<section class="hero">
+  <h1>Imagine it. <span>Design it.</span></h1>
+  <p>Your creative universe starts here. Build something extraordinary.</p>
+</section>
 
-  <h3>YOUR CUSTOM DESIGN</h3>
-  <div class="control">
-    <label>Background colour</label>
-    <input type="color" id="bgColor" value="#07110c" onchange="customize()">
+<main class="layout">
+
+<!-- LEFT: DESIGN CATEGORIES -->
+<aside class="panel">
+  <h2>Creative Studio</h2>
+  <p class="empty">Choose what you want to create.</p>
+
+  <div class="tools" id="tools">
+    <button class="tool active" data-type="home">
+      <span class="emoji">🏠</span>
+      <span>Home Designer<small>Interiors and houses</small></span>
+    </button>
+    <button class="tool" data-type="car">
+      <span class="emoji">🚗</span>
+      <span>Car Designer<small>Vehicles and styling</small></span>
+    </button>
+    <button class="tool" data-type="fashion">
+      <span class="emoji">👕</span>
+      <span>Fashion Designer<small>Clothing concepts</small></span>
+    </button>
+    <button class="tool" data-type="gaming">
+      <span class="emoji">🎮</span>
+      <span>Gaming Room<small>Gaming setups</small></span>
+    </button>
+    <button class="tool" data-type="building">
+      <span class="emoji">🏢</span>
+      <span>Building Designer<small>Architecture concepts</small></span>
+    </button>
+    <button class="tool" data-type="graphic">
+      <span class="emoji">🎨</span>
+      <span>Graphic Designer<small>Creative compositions</small></span>
+    </button>
   </div>
-  <div class="control">
-    <label>Accent colour</label>
-    <input type="color" id="accentColor" value="#39ff88" onchange="customize()">
-  </div>
-  <div class="control">
-    <label>Text colour</label>
-    <input type="color" id="textColor" value="#eafff0" onchange="customize()">
-  </div>
-  <div class="control">
-    <label>Font style</label>
-    <select id="fontChoice" onchange="customize()">
-      <option value="Arial,sans-serif">Modern</option>
-      <option value="Georgia,serif">Classic</option>
-      <option value="monospace">Coding</option>
-      <option value="Verdana,sans-serif">Clean</option>
-      <option value="Trebuchet MS,sans-serif">Rounded</option>
-    </select>
-  </div>
-  <div class="control">
-    <label>Chat bubble roundness</label>
-    <input type="range" id="roundness" min="0" max="35" value="18" oninput="customize()">
-  </div>
-  <div class="control">
-    <label>Background wallpaper</label>
-    <input type="file" id="wallpaper" accept="image/*" onchange="uploadWallpaper(event)">
-  </div>
-  <div class="control">
-    <label>Animation</label>
-    <select id="animationChoice" onchange="setAnimation()">
-      <option value="none">None</option>
-      <option value="glow">Glow</option>
-      <option value="float">Floating</option>
-    </select>
+
+  <div class="ai-card">
+    <h3>✨ NOVA AI Studio</h3>
+    <p>Describe your idea and prepare a detailed prompt for an AI image generator.</p>
+    <button class="btn primary" onclick="document.getElementById('idea').focus()">Create with AI</button>
   </div>
 </aside>
 
+<!-- CENTRE: 3D PREVIEW -->
 <section class="workspace">
-  <div class="topline">
-    <div>
-      <h2>Live Preview</h2>
-      <p class="status">See your changes instantly.</p>
-    </div>
-    <button onclick="saveTheme()">Save Theme</button>
+  <div class="workspace-head">
+    <h2 id="designTitle">🏠 Home Designer</h2>
+    <span class="empty" id="modelStatus">3D concept preview</span>
   </div>
 
-  <div class="preview" id="preview">
-    <div class="preview-title">NOVA AI</div>
-    <p class="status">Your personal digital workspace.</p>
-    <div class="message ai">Hello! Welcome to NOVA 4.0. Customize my appearance!</div>
-    <div class="message user">I designed this theme myself.</div>
-    <div class="message ai">That looks awesome! Your creativity, your NOVA.</div>
-    <div class="preview-bottom">
-      <input type="text" placeholder="Type a demo message..." id="demoInput">
-      <button onclick="sendDemo()">Send</button>
-    </div>
+  <div class="canvas-wrap">
+    <canvas id="scene"></canvas>
+    <div class="canvas-label" id="canvasLabel">NOVA 3D VIEW</div>
+    <div class="canvas-help">Drag to rotate · Scroll to zoom</div>
   </div>
 
   <div class="actions">
-    <button onclick="exportTheme()">Export Theme</button>
-    <button onclick="document.getElementById('importFile').click()">Import Theme</button>
-    <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importTheme(event)">
-    <button onclick="toggleMode()">Light / Dark</button>
-    <button onclick="resetTheme()">Restore Default</button>
+    <button class="btn" onclick="rotateView()">Rotate View</button>
+    <button class="btn" onclick="resetCamera()">Reset Camera</button>
+    <button class="btn" onclick="saveDesign()">Save Design</button>
+    <button class="btn" onclick="exportDesign()">Download Settings</button>
   </div>
-  <p class="status" style="margin-top:20px">
-    NOVA 4.0 Theme Studio · Frontend demo. Theme settings are saved in this browser.
-  </p>
+
+  <div class="panel" style="margin-top:17px">
+    <h2>Design Description</h2>
+    <p class="empty" id="description">
+      Create your dream home. Change its colour and adjust its size.
+    </p>
+  </div>
 </section>
+
+<!-- RIGHT: CUSTOMIZATION -->
+<aside class="panel right-panel">
+  <h2>Customize Design</h2>
+
+  <div class="control">
+    <label>Object colour</label>
+    <input type="color" id="objectColor" value="#7c6cff">
+  </div>
+
+  <div class="control">
+    <label>Background colour</label>
+    <input type="color" id="backgroundColor" value="#dbe3ef">
+  </div>
+
+  <div class="control">
+    <label>Object size <span id="sizeValue">100%</span></label>
+    <input type="range" id="objectSize" min="50" max="160" value="100">
+  </div>
+
+  <div class="control">
+    <label>Lighting</label>
+    <input type="range" id="lighting" min="20" max="150" value="100">
+  </div>
+
+  <div class="control">
+    <label>Design name</label>
+    <input type="text" id="designName" value="My NOVA Creation" maxlength="50">
+  </div>
+
+  <h3>AI Concept Generator</h3>
+  <div class="control">
+    <label>Describe your idea</label>
+    <textarea id="idea" placeholder="Example: A futuristic luxury house with a swimming pool, glass walls and a beautiful garden..."></textarea>
+  </div>
+
+  <div class="control">
+    <label>Style</label>
+    <select id="style">
+      <option>Modern</option>
+      <option>Luxury</option>
+      <option>Futuristic</option>
+      <option>Minimalist</option>
+      <option>Classic</option>
+      <option>Cyberpunk</option>
+      <option>Nature Inspired</option>
+    </select>
+  </div>
+
+  <button class="btn primary" style="width:100%" onclick="generatePrompt()">
+    ✨ Prepare AI Prompt
+  </button>
+
+  <div class="control">
+    <label>Generated prompt</label>
+    <textarea id="generatedPrompt" readonly placeholder="Your AI design prompt will appear here..."></textarea>
+  </div>
+
+  <button class="btn" style="width:100%" onclick="copyPrompt()">Copy AI Prompt</button>
+  <p class="empty" style="margin-top:12px">
+    AI prompt preparation is available here. Actual AI image generation needs a connected AI service.
+  </p>
+</aside>
+
 </main>
-<footer>© 2026 NOVA 4.0 · Designed by You</footer>
+
+<footer>
+  NOVA 5.0 Creative Studio · Designed for imagination
+</footer>
 <div id="toast"></div>
 
-<script>
-const themes = [
-["Matrix Green","#07110c","#39ff88","#eafff0"],
-["Glassmorphism","#101522","#76d7ff","#ffffff"],
-["Cyber Purple","#100820","#b56cff","#f4eaff"],
-["Minimal White","#f4f5f8","#4658db","#171923"],
-["Luxury Gold","#17130a","#d9ad50","#fff3d1"],
-["Holographic Blue","#061426","#00cfff","#e4f8ff"],
-["Sunset Gradient","#291322","#ff8066","#fff0e8"],
-["Cyber Red","#19090c","#ff334f","#ffe9ed"],
-["Neon Cyan","#03191c","#00ffe0","#e0ffff"],
-["Pastel Dream","#fff0f5","#e78bb8","#493342"],
-["Chrome Silver","#171b20","#bfc9d4","#f5f7fa"],
-["Ocean Deep","#061c2b","#25b8d8","#e0faff"],
-["Soft Beige","#eee4d3","#a57c50","#382c20"],
-["Synthwave","#170b30","#ff50dc","#fbeaff"],
-["Forest","#0c1b12","#75b879","#e8ffea"],
-["Galaxy","#100b29","#9876ff","#f0eaff"],
-["Midnight Red","#160c12","#e83c62","#ffe8ee"],
-["Aurora","#061a20","#58efc2","#e7fff9"],
-["Crystal White","#edf4fa","#3795cc","#172c3d"],
-["Steampunk","#21160d","#ce9655","#fff0d5"],
-["Hologram","#0c1425","#68baff","#eff7ff"],
-["Graphite","#191919","#a4a4a4","#f2f2f2"],
-["Toxic Lime","#101800","#c6ff00","#f5ffdc"],
-["Lava","#230b08","#ff6b24","#fff0e5"]
-];
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js";
 
-const root = document.documentElement;
-const themeBox = document.getElementById("themes");
-let current = 0;
-let wallpaperData = "";
+const canvas=document.getElementById("scene");
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
-themes.forEach((t,i)=>{
-  const el=document.createElement("div");
-  el.className="theme";
-  el.innerHTML=`<div class="dot" style="background:${t[1]};box-shadow:inset 0 0 0 7px ${t[2]}"></div>${i+1}. ${t[0]}`;
-  el.onclick=()=>applyTheme(i);
-  themeBox.appendChild(el);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color("#dbe3ef");
+
+const camera=new THREE.PerspectiveCamera(42,1,0.1,100);
+camera.position.set(8,7,10);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;
+controls.target.set(0,1,0);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x65728c,2));
+
+const sun=new THREE.DirectionalLight(0xffffff,2.5);
+sun.position.set(6,10,7);
+sun.castShadow=true;
+scene.add(sun);
+
+const floorMaterial=new THREE.MeshStandardMaterial({color:"#b9c5d4",roughness:0.9});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(100,100),floorMaterial);
+floor.rotation.x=-Math.PI/2;
+floor.position.y=-0.03;
+floor.receiveShadow=true;
+scene.add(floor);
+
+const grid=new THREE.GridHelper(30,30,0x8996aa,0xb2bdcc);
+grid.position.y=0.001;
+scene.add(grid);
+
+let model=new THREE.Group();
+scene.add(model);
+let selectedType="home";
+let currentColor="#7c6cff";
+let size=1;
+let lightLevel=1;
+let autoRotate=false;
+
+const descriptions={
+ home:"Design a home concept with walls, roof, windows and a door.",
+ car:"Customize a vehicle concept with body, wheels and cabin.",
+ fashion:"Create a simple 3D fashion mannequin concept.",
+ gaming:"Build a gaming room with a desk, monitor and chair.",
+ building:"Explore a building concept with floors and windows.",
+ graphic:"Create a 3D graphic art composition with geometric shapes."
+};
+
+const titles={
+ home:"🏠 Home Designer",
+ car:"🚗 Car Designer",
+ fashion:"👕 Fashion Designer",
+ gaming:"🎮 Gaming Room Designer",
+ building:"🏢 Building Designer",
+ graphic:"🎨 Graphic Designer"
+};
+
+function material(color,roughness=0.55){
+ return new THREE.MeshStandardMaterial({color,roughness,metalness:0.12});
+}
+
+function addBox(parent,x,y,z,w,h,d,color){
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material(color));
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ mesh.receiveShadow=true;
+ parent.add(mesh);
+ return mesh;
+}
+
+function addCylinder(parent,x,y,z,r1,r2,h,color,segments=32){
+ const mesh=new THREE.Mesh(
+  new THREE.CylinderGeometry(r1,r2,h,segments),
+  material(color)
+ );
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ parent.add(mesh);
+ return mesh;
+}
+
+function addSphere(parent,x,y,z,r,color){
+ const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,24,16),material(color));
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ parent.add(mesh);
+ return mesh;
+}
+
+function clearModel(){
+ scene.remove(model);
+ model=new THREE.Group();
+ scene.add(model);
+}
+
+function buildHome(){
+ const mainColor=currentColor;
+ const wall="#eee6d9";
+ addBox(model,0,1,0,5,2,4,wall);
+ // Roof
+ const roof=new THREE.Mesh(
+  new THREE.ConeGeometry(3.5,1.8,4),
+  material(mainColor)
+ );
+ roof.position.set(0,2.9,0);
+ roof.rotation.y=Math.PI/4;
+ roof.castShadow=true;
+ model.add(roof);
+ // Door
+ addBox(model,0,0.65,2.02,0.9,1.3,0.08,"#6b4029");
+ // Windows
+ addBox(model,-1.55,1.25,2.05,0.9,0.75,0.09,"#6fc9ef");
+ addBox(model,1.55,1.25,2.05,0.9,0.75,0.09,"#6fc9ef");
+ addBox(model,-2.02,1.25,2.1,0.06,0.85,0.12,"#ffffff");
+ addBox(model,2.02,1.25,2.1,0.06,0.85,0.12,"#ffffff");
+ // Garden
+ addBox(model,0,0.04,3.1,6,0.08,1.8,"#4c9b54");
+ addSphere(model,-2.8,0.65,2.8,0.55,"#32864b");
+ addSphere(model,2.8,0.65,2.8,0.55,"#32864b");
+}
+
+function buildCar(){
+ addBox(model,0,0.75,0,5.3,0.8,2.2,currentColor);
+ addBox(model,-0.25,1.35,0,2.7,0.75,1.85,"#a9d9ed");
+ // wheels
+ for(const x of [-1.7,1.7]){
+  for(const z of [-1.17,1.17]){
+   const wheel=addCylinder(model,x,0.48,z,0.55,0.55,0.25,"#20242b");
+   wheel.rotation.x=Math.PI/2;
+   const hub=addCylinder(model,x,0.48,z*1.01,0.23,0.23,0.27,"#aab4c2");
+   hub.rotation.x=Math.PI/2;
+  }
+ }
+ addBox(model,2.65,0.78,0.72,0.1,0.2,0.25,"#fff2aa");
+ addBox(model,2.65,0.78,-0.72,0.1,0.2,0.25,"#fff2aa");
+}
+
+function buildFashion(){
+ // Stylized mannequin, not a human likeness
+ addCylinder(model,0,1.9,0,0.48,0.6,1.35,currentColor);
+ addSphere(model,0,2.9,0,0.38,"#e7bb98");
+ // Neck
+ addCylinder(model,0,2.55,0,0.13,0.13,0.3,"#d4a582");
+ // Arms
+ for(const side of [-1,1]){
+  const arm=addCylinder(model,side*0.72,1.95,0,0.14,0.18,1.15,"#d4a582");
+  arm.rotation.z=side*0.18;
+  addCylinder(model,side*0.28,0.75,0,0.17,0.2,1.2,"#33415c");
+ }
+}
+
+function buildGaming(){
+ addBox(model,0,1.2,0,5,0.25,2.1,"#754b32");
+ addBox(model,0,0.58,0,0.2,1.1,0.2,"#404756");
+ addBox(model,-0.9,2.25,-0.6,1.7,1.4,0.15,currentColor);
+ addBox(model,-0.9,2.25,-0.48,1.48,1.12,0.04,"#152c4d");
+ // Screen glow
+ addBox(model,-0.9,2.25,-0.44,1.3,0.92,0.02,"#4b91dc");
+ // keyboard
+ addBox(model,0.9,1.37,0.1,1.2,0.08,0.48,"#343e50");
+ // Chair
+ addBox(model,0,1.1,2,1.1,1.5,0.3,currentColor);
+ addBox(model,0,0.4,2.1,0.85,0.18,0.85,"#343e50");
+ addCylinder(model,0,0.05,2,0.12,0.12,0.7,"#858d9c");
+}
+
+function buildBuilding(){
+ addBox(model,0,3,0,3.5,6,3.5,"#cbd5e1");
+ for(let y=0;y<5;y++){
+  for(let x=-1;x<=1;x++){
+   for(let z of [-1,1]){
+    addBox(model,x*0.95,0.8+y*1.05,z*1.77,0.55,0.65,0.06,currentColor);
+   }
+  }
+ }
+ addBox(model,0,0.1,0,5,0.2,5,"#858d9c");
+}
+
+function buildGraphic(){
+ // 3D geometric poster artwork
+ addBox(model,0,1.8,0,4.7,3.5,0.18,"#f4f1eb");
+ const circle=addCylinder(model,-0.8,2.4,0.18,0.9,0.9,0.08,currentColor,64);
+ circle.rotation.x=Math.PI/2;
+ const sphere=addSphere(model,0.85,1.8,0.45,0.72,"#ff9c58");
+ const bar=addBox(model,0.4,2.7,0.55,0.35,2.1,0.22,"#272a48");
+ bar.rotation.z=-0.5;
+ const small=addBox(model,-1.1,0.9,0.35,1.5,0.18,0.15,"#e3ba49");
+ small.rotation.z=0.2;
+}
+
+function build(type){
+ clearModel();
+ const builders={
+  home:buildHome,car:buildCar,fashion:buildFashion,
+  gaming:buildGaming,building:buildBuilding,graphic:buildGraphic
+ };
+ builders[type]();
+ model.scale.setScalar(size);
+ document.getElementById("designTitle").textContent=titles[type];
+ document.getElementById("description").textContent=descriptions[type];
+ document.getElementById("canvasLabel").textContent=type.toUpperCase()+" DESIGN";
+}
+
+function applyColor(){
+ currentColor=document.getElementById("objectColor").value;
+ build(selectedType);
+}
+function applySize(){
+ size=Number(document.getElementById("objectSize").value)/100;
+ document.getElementById("sizeValue").textContent=Math.round(size*100)+"%";
+ model.scale.setScalar(size);
+}
+function applyBackground(){
+ const color=document.getElementById("backgroundColor").value;
+ scene.background=new THREE.Color(color);
+ floorMaterial.color.set(color);
+}
+function applyLighting(){
+ lightLevel=Number(document.getElementById("lighting").value)/100;
+ sun.intensity=2.5*lightLevel;
+}
+
+document.querySelectorAll(".tool").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".tool").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  selectedType=button.dataset.type;
+  build(selectedType);
+ });
 });
 
-function applyTheme(i){
-  current=i;
-  const t=themes[i];
-  document.getElementById("bgColor").value=t[1];
-  document.getElementById("accentColor").value=t[2];
-  document.getElementById("textColor").value=t[3];
-  document.querySelectorAll(".theme").forEach((e,n)=>e.classList.toggle("active",n===i));
-  customize();
-}
+document.getElementById("objectColor").addEventListener("input",applyColor);
+document.getElementById("objectSize").addEventListener("input",applySize);
+document.getElementById("backgroundColor").addEventListener("input",applyBackground);
+document.getElementById("lighting").addEventListener("input",applyLighting);
 
-function customize(){
-  const bg=document.getElementById("bgColor").value;
-  const accent=document.getElementById("accentColor").value;
-  const text=document.getElementById("textColor").value;
-  const font=document.getElementById("fontChoice").value;
-  const radius=document.getElementById("roundness").value;
-  root.style.setProperty("--bg",bg);
-  root.style.setProperty("--accent",accent);
-  root.style.setProperty("--text",text);
-  root.style.setProperty("--radius",radius+"px");
-  root.style.setProperty("--bubble",accent+"30");
-  document.body.style.fontFamily=font;
-  document.querySelectorAll(".theme").forEach(e=>e.classList.remove("active"));
+function resize(){
+ const width=canvas.clientWidth;
+ const height=canvas.clientHeight;
+ if(!width||!height)return;
+ renderer.setSize(width,height,false);
+ camera.aspect=width/height;
+ camera.updateProjectionMatrix();
 }
+new ResizeObserver(resize).observe(canvas);
+window.addEventListener("resize",resize);
 
-function uploadWallpaper(event){
-  const file=event.target.files[0];
-  if(!file)return;
-  if(file.size>3*1024*1024){notify("Please choose an image smaller than 3 MB.");return;}
-  const reader=new FileReader();
-  reader.onload=e=>{
-    wallpaperData=e.target.result;
-    document.getElementById("preview").style.backgroundImage=
-      `linear-gradient(#0007,#0007),url("${wallpaperData}")`;
-    document.getElementById("preview").style.backgroundSize="cover";
-    notify("Wallpaper applied!");
-  };
-  reader.readAsDataURL(file);
+function animate(){
+ requestAnimationFrame(animate);
+ if(autoRotate)model.rotation.y+=0.004;
+ controls.update();
+ renderer.render(scene,camera);
 }
+animate();
+build("home");
+resize();
 
-function setAnimation(){
-  const choice=document.getElementById("animationChoice").value;
-  document.getElementById("preview").style.animation=
-    choice==="glow"?"glow 2s infinite alternate":
-    choice==="float"?"float 4s ease-in-out infinite":"none";
-}
-const style=document.createElement("style");
-style.textContent=`
-@keyframes glow{from{box-shadow:0 0 5px var(--accent)}to{box-shadow:0 0 28px var(--accent)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-`;
-document.head.appendChild(style);
+window.rotateView=()=>{
+ autoRotate=!autoRotate;
+ notify(autoRotate?"Automatic rotation on":"Automatic rotation off");
+};
+window.resetCamera=()=>{
+ camera.position.set(8,7,10);
+ controls.target.set(0,1,0);
+ controls.update();
+};
+window.resetDesign=()=>{
+ document.getElementById("objectColor").value="#7c6cff";
+ document.getElementById("backgroundColor").value="#dbe3ef";
+ document.getElementById("objectSize").value=100;
+ document.getElementById("lighting").value=100;
+ document.getElementById("designName").value="My NOVA Creation";
+ currentColor="#7c6cff";
+ size=1;
+ applyBackground();
+ applyLighting();
+ applySize();
+ build(selectedType);
+ resetCamera();
+ notify("Design reset");
+};
 
-function saveTheme(){
-  const data=readTheme();
-  try{
-    localStorage.setItem("nova4-theme",JSON.stringify(data));
-    notify("Theme saved in this browser!");
-  }catch(e){notify("Could not save. Try a smaller wallpaper.");}
+function designData(){
+ return {
+  platform:"NOVA 5.0",
+  category:selectedType,
+  name:document.getElementById("designName").value,
+  objectColor:document.getElementById("objectColor").value,
+  backgroundColor:document.getElementById("backgroundColor").value,
+  size:document.getElementById("objectSize").value,
+  lighting:document.getElementById("lighting").value,
+  description:document.getElementById("idea").value,
+  style:document.getElementById("style").value,
+  date:new Date().toISOString()
+ };
 }
-function readTheme(){
-  return {
-    bg:bgColor.value,accent:accentColor.value,text:textColor.value,
-    font:fontChoice.value,radius:roundness.value,
-    animation:animationChoice.value,wallpaper:wallpaperData
-  };
-}
-function loadTheme(d){
-  bgColor.value=d.bg||"#07110c";
-  accentColor.value=d.accent||"#39ff88";
-  textColor.value=d.text||"#eafff0";
-  fontChoice.value=d.font||"Arial,sans-serif";
-  roundness.value=d.radius||18;
-  animationChoice.value=d.animation||"none";
-  wallpaperData=d.wallpaper||"";
-  customize();
-  setAnimation();
-  document.getElementById("preview").style.backgroundImage=
-    wallpaperData?`linear-gradient(#0007,#0007),url("${wallpaperData}")`:"";
-}
-function exportTheme(){
-  const blob=new Blob([JSON.stringify(readTheme(),null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;a.download="nova-theme.json";a.click();
-  URL.revokeObjectURL(url);
-  notify("Theme exported!");
-}
-function importTheme(event){
-  const file=event.target.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=()=>{
-    try{loadTheme(JSON.parse(reader.result));notify("Theme imported!");}
-    catch(e){notify("Invalid theme file.");}
-  };
-  reader.readAsText(file);
-}
-function toggleMode(){
-  const isLight=bgColor.value.toLowerCase()==="#f4f5f8";
-  bgColor.value=isLight?"#07110c":"#f4f5f8";
-  accentColor.value=isLight?"#39ff88":"#4658db";
-  textColor.value=isLight?"#eafff0":"#171923";
-  customize();
-}
-function resetTheme(){
-  wallpaperData="";
-  document.getElementById("wallpaper").value="";
-  document.getElementById("preview").style.backgroundImage="";
-  document.getElementById("fontChoice").value="Arial,sans-serif";
-  document.getElementById("roundness").value=18;
-  document.getElementById("animationChoice").value="none";
-  applyTheme(0);
-  localStorage.removeItem("nova4-theme");
-  notify("Default theme restored.");
-}
-function sendDemo(){
-  const input=document.getElementById("demoInput");
-  const value=input.value.trim();if(!value)return;
-  const msg=document.createElement("div");
-  msg.className="message user";msg.textContent=value;
-  document.getElementById("preview").insertBefore(msg,document.querySelector(".preview-bottom"));
-  input.value="";
-}
+window.saveDesign=()=>{
+ try{
+  localStorage.setItem("nova5-design",JSON.stringify(designData()));
+  notify("Design saved in this browser!");
+ }catch(e){notify("Unable to save design.");}
+};
+window.exportDesign=()=>{
+ const data=JSON.stringify(designData(),null,2);
+ const blob=new Blob([data],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="nova-design.json";
+ a.click();
+ URL.revokeObjectURL(url);
+ notify("Design settings downloaded!");
+};
+window.generatePrompt=()=>{
+ const idea=document.getElementById("idea").value.trim();
+ if(!idea){notify("Please describe your design idea first.");return;}
+ const prompt=`Create a high-quality ${selectedType} design concept.
+Design idea: ${idea}.
+Visual style: ${document.getElementById("style").value}.
+Main colour: ${document.getElementById("objectColor").value}.
+Make the result visually detailed, realistic, professionally composed,
+with attractive lighting, accurate proportions and a clean presentation.
+Show the complete design clearly.`;
+ document.getElementById("generatedPrompt").value=prompt;
+ notify("Your AI prompt is ready!");
+};
+window.copyPrompt=async()=>{
+ const text=document.getElementById("generatedPrompt").value;
+ if(!text){notify("Generate a prompt first.");return;}
+ try{
+  await navigator.clipboard.writeText(text);
+  notify("Prompt copied!");
+ }catch(e){
+  document.getElementById("generatedPrompt").select();
+  notify("Select and copy the prompt.");
+ }
+};
 function notify(message){
-  const toast=document.getElementById("toast");
-  toast.textContent=message;toast.style.display="block";
-  clearTimeout(window.novaToastTimer);
-  window.novaToastTimer=setTimeout(()=>toast.style.display="none",2500);
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>toast.style.display="none",2500);
 }
-const bgColor=document.getElementById("bgColor");
-const accentColor=document.getElementById("accentColor");
-const textColor=document.getElementById("textColor");
-const fontChoice=document.getElementById("fontChoice");
-const roundness=document.getElementById("roundness");
-const animationChoice=document.getElementById("animationChoice");
-
-try{
-  const saved=localStorage.getItem("nova4-theme");
-  if(saved)loadTheme(JSON.parse(saved));
-  else applyTheme(0);
-}catch(e){applyTheme(0);}
 </script>
 </body>
 </html>

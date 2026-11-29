@@ -98,6 +98,17 @@ main{padding:20px;max-width:1800px;margin:auto}
 .upload-area input{max-width:100%;margin-top:8px}
 #imagePreview{max-width:100%;max-height:150px;margin-top:10px;border-radius:9px;display:none}
 .disclaimer{font-size:10px;color:#8290a8;line-height:1.5;margin-top:12px}
+.photo-editor{margin-top:14px;padding:14px;background:#0d1728;border:1px solid #34445e;border-radius:12px}
+.photo-editor h3{margin:0 0 7px;font-size:15px}
+.photo-editor p{font-size:12px;color:var(--muted);line-height:1.5}
+.photo-editor label{display:block;margin:12px 0 6px;font-size:11px;color:#cbd5e1}
+.photo-editor select,.photo-editor textarea,.photo-editor input{width:100%;padding:10px;border-radius:8px;background:#080f1d;color:white;border:1px solid #34445e}
+.photo-editor textarea{min-height:90px;resize:vertical}
+.photo-editor button{width:100%;margin-top:13px}
+#editStatus{font-size:12px;line-height:1.5;color:#a5f3fc;margin-top:10px;white-space:pre-wrap}
+#resultImage{width:100%;max-height:420px;object-fit:contain;background:#080f1d;border-radius:10px;margin-top:10px}
+#resultWrap{margin-top:18px}
+#resultWrap[hidden]{display:none}
 .studio{display:flex;flex-direction:column}
 .studio-content{padding:16px}
 .categories{
@@ -220,12 +231,36 @@ footer{
         </div>
 
         <div class="upload-area">
-          <div>Upload a reference design image</div>
-          <input type="file" id="imageUpload" accept="image/*">
+          <div>Upload a home photo (JPG, PNG or WEBP · max 10 MB)</div>
+          <input type="file" id="imageUpload" accept="image/jpeg,image/png,image/webp">
           <img id="imagePreview" alt="Uploaded reference preview">
         </div>
 
+        <div class="photo-editor">
+          <h3>Real photo customization</h3>
+          <p>Upload a photo, choose the area, describe your changes, and create an AI design concept.</p>
+          <label for="roomType">What are you designing?</label>
+          <select id="roomType"><option value="interior">Interior</option><option value="exterior">Exterior</option></select>
+          <label for="photoStyle">Design style</label>
+          <select id="photoStyle"><option>Modern</option><option>Minimalist</option><option>Luxury</option><option>Traditional Indian</option><option>Scandinavian</option><option>Industrial</option><option>Contemporary</option></select>
+          <label for="photoPrompt">Describe exactly what to change</label>
+          <textarea id="photoPrompt" maxlength="700" placeholder="Example: Make the living room modern with warm wooden flooring, cream walls, soft lighting and a larger window."></textarea>
+          <label for="apiBase">NOVA API address (provided during setup)</label>
+          <input id="apiBase" type="url" placeholder="https://your-private-api.example.com">
+          <label for="accessCode">Private beta access code</label>
+          <input id="accessCode" type="password" autocomplete="off" placeholder="Enter the private code">
+          <button class="primary" id="editPhotoBtn" type="button">✦ Customize my photo</button>
+          <div id="editStatus" role="status" aria-live="polite"></div>
+          <div id="resultWrap" hidden>
+            <h3>Your redesigned concept</h3><img id="resultImage" alt="AI redesigned home concept">
+            <button class="secondary" id="downloadResultBtn" type="button">↓ Download result</button>
+          </div>
+        </div>
+
         <div class="disclaimer">
+          NOVA private beta. AI image editing requires a separately hosted API and paid image-generation usage.
+          Never put an OpenAI API key in this page or in GitHub.
+        </div>
           Demo mode: chat suggestions are generated in your browser.
           Image generation is not connected to an AI image service yet.
         </div>
@@ -719,9 +754,49 @@ $("suggestBtn").addEventListener("click",()=>{
 });
 
 $("imageBtn").addEventListener("click",()=>{
-  addMessage("Image generation is not connected yet. This button is a placeholder for a future secure AI image-generation service. You can upload a reference image below in the meantime.");
+  document.querySelector(".photo-editor").scrollIntoView({behavior:"smooth",block:"center"});
+  $("photoPrompt").focus();
 });
 
+let selectedPhoto = null;
+let latestEditedImage = null;
+$("imageUpload").addEventListener("change",e=>{
+  selectedPhoto = e.target.files && e.target.files[0] ? e.target.files[0] : null;
+  $("resultWrap").hidden = true;
+  latestEditedImage = null;
+});
+$("editPhotoBtn").addEventListener("click",async()=>{
+  const status=$("editStatus"), button=$("editPhotoBtn");
+  const apiBase=$("apiBase").value.trim().replace(/\/$/,"");
+  const accessCode=$("accessCode").value;
+  const prompt=$("photoPrompt").value.trim();
+  if(!selectedPhoto){status.textContent="Please upload a home photo first.";return;}
+  if(!apiBase || !(apiBase.startsWith("https://") || apiBase.startsWith("http://"))){status.textContent="Enter the API address from the setup instructions.";return;}
+  if(!accessCode){status.textContent="Enter the private beta access code.";return;}
+  if(!prompt){status.textContent="Describe the changes you want to make.";return;}
+  if(selectedPhoto.size>10*1024*1024){status.textContent="Please choose an image smaller than 10 MB.";return;}
+  const form=new FormData();
+  form.append("image",selectedPhoto); form.append("prompt",prompt);
+  form.append("roomType",$("roomType").value); form.append("style",$("photoStyle").value);
+  button.disabled=true; button.textContent="Creating your design…";
+  status.textContent="Sending your photo to NOVA. This may take a little while.";
+  $("resultWrap").hidden=true;
+  try{
+    const response=await fetch(apiBase+"/api/edit",{method:"POST",headers:{"X-NOVA-ACCESS-CODE":accessCode},body:form});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||"The edit request failed.");
+    if(typeof data.image!=="string" || !data.image.startsWith("data:image/"))throw new Error("The server returned an invalid image.");
+    latestEditedImage=data.image; $("resultImage").src=latestEditedImage; $("resultWrap").hidden=false;
+    status.textContent="Your redesigned concept is ready. Review it before using it for real construction decisions.";
+    addMessage("Your photo-based design concept is ready. Scroll down in the AI panel to view and download it.");
+  }catch(error){status.textContent=error.message||"Could not connect to NOVA. Check the API address and try again.";}
+  finally{button.disabled=false;button.textContent="✦ Customize my photo";}
+});
+$("downloadResultBtn").addEventListener("click",()=>{
+  if(!latestEditedImage)return;
+  const a=document.createElement("a"); a.href=latestEditedImage; a.download="nova-home-design.png";
+  document.body.appendChild(a); a.click(); a.remove();
+});
 $("imageUpload").addEventListener("change",e=>{
   const file=e.target.files[0];
   if(!file)return;

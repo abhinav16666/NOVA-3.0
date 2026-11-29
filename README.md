@@ -1,39 +1,48 @@
-# NOVA
+# NOVA — free AI home photo editor
 
-NOVA is a photo-based home design concept. The browser interface is hosted separately from the private Node.js API.
+NOVA is a home-design prototype that lets a visitor upload a JPG/PNG photo, describe interior or exterior changes, and request an AI-generated design concept.
 
-## Files
+## Free architecture
 
-- `index.html` — NOVA interface and photo editor
-- `server.js` — private image-editing API
-- `package.json` — API dependencies and scripts
-- `.env.example` — environment variable template (no secrets)
+- **Cloudflare Pages Free** hosts the website.
+- **Cloudflare Pages Functions** provides the `/api/edit` endpoint.
+- **Cloudflare Workers AI** runs the image-to-image model `@cf/runwayml/stable-diffusion-v1-5-img2img`.
+- No OpenAI API key, paid Node server, or separate AI API key is needed.
 
-## API setup
+The selected Cloudflare model is currently listed as beta and at $0.00 per step. Cloudflare Workers AI has a free daily allocation of 10,000 neurons. Model availability, limits, and quality can change; requests can fail when the service is busy or free allocation is exhausted.
 
-Requires Node.js 20 or newer.
+## Deploy with Cloudflare Pages
 
-1. Run `npm install`.
-2. Copy `.env.example` to a local file named `.env`.
-3. Fill in the values locally. Never commit the real `.env` file.
-4. Run `npm start`.
-5. Open `http://localhost:3000/api/health` to check the service.
+1. Sign in to Cloudflare (ask a parent/guardian to supervise account setup).
+2. Open **Workers & Pages** and create a **Pages** project.
+3. Connect the GitHub repository `abhinav16666/NOVA-3.0`.
+4. Select branch `nova/real-photo-editor` for the first test.
+5. Framework preset: **None**. Build command: leave blank. Build output directory: `/` (the repository root).
+6. Deploy the project.
+7. In the Pages project, open **Settings → Functions → Workers AI bindings** (or the bindings section shown in your dashboard).
+8. Add a binding with variable name `AI`, then save and redeploy.
+9. Open the site's `/api/edit` path. It should return a small JSON health response.
 
-The browser sends a multipart `POST /api/edit` request with `image`, `prompt`, `roomType`, and `style`, plus the private beta access-code header.
+The site and function are served from the same origin, so the browser does not need an API URL or API key.
 
-## Hosting
+## Test
 
-Deploy this folder as a Node web service. Set these as private environment variables in the hosting dashboard:
+1. Open the deployed NOVA site.
+2. Upload a JPG or PNG home photo smaller than 5 MB.
+3. Choose Interior or Exterior.
+4. Describe the changes and select a style.
+5. Click **Customize my photo**.
+6. Download the generated concept if the model returns an image.
 
-- `OPENAI_API_KEY` — private server-side key
-- `NOVA_ACCESS_CODE` — private beta code, at least 12 characters
-- `ALLOWED_ORIGINS` — exact website origin, e.g. `https://YOUR-GITHUB-USERNAME.github.io`
-- `OPENAI_IMAGE_MODEL` — optional; defaults to `gpt-image-2`
+## Free-tier limitations
 
-Never place an OpenAI API key in HTML, browser JavaScript, GitHub, or a public file. The frontend asks for the API address and private beta code at runtime; do not hard-code the code into the page.
+- The image-to-image model is **beta**. Results may change the room/building more than expected, and details may be distorted.
+- The free Workers AI allowance is 10,000 neurons per day across eligible models. Limits reset daily at 00:00 UTC; requests may stop when limits are reached.
+- Cloudflare Pages Free currently allows 500 builds per month. Pages Functions requests count against Workers Free quotas.
+- Free hosting and AI availability are not guaranteed forever.
+- The public demo has no user accounts, persistent per-user quotas, or strong abuse prevention. Do not treat it as a commercial SaaS or accept payments until proper authentication, abuse controls, privacy terms, and cost controls are added.
+- Do not upload private or sensitive home photos. AI-generated design concepts are visual ideas, not engineering or construction plans.
 
-## Important security and cost note
+## Local preview
 
-This is a private beta starter, not a finished public SaaS authentication system. A shared access code can be copied by anyone who receives it. Before opening NOVA to the public or selling access, add individual user accounts, per-user quotas, abuse monitoring, persistent rate limiting, and billing controls. The current per-IP rate limit is only a basic safeguard. Have a parent or guardian supervise API billing, hosting accounts, and any sale arrangements.
-
-AI image edits use paid API usage. A successful deployment and a valid API account/model entitlement are required; code in GitHub alone does not make image editing live.
+Open `index.html` in a browser to preview the interface, but photo editing will only work after the Pages Function is deployed with the Workers AI binding.

@@ -755,6 +755,22 @@ $("imageBtn").addEventListener("click",()=>{
 
 let selectedPhoto = null;
 let latestEditedImage = null;
+async function resizeForWorkersAI(file) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 512 / Math.max(bitmap.width, bitmap.height));
+  const width = Math.max(1, Math.round(bitmap.width * scale));
+  const height = Math.max(1, Math.round(bitmap.height * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  context.drawImage(bitmap, 0, 0, width, height);
+  bitmap.close();
+  return await new Promise((resolve, reject) => {
+    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Could not prepare the photo for AI editing.")), "image/jpeg", 0.88);
+  });
+}
+
 $("imageUpload").addEventListener("change",e=>{
   selectedPhoto = e.target.files && e.target.files[0] ? e.target.files[0] : null;
   $("resultWrap").hidden = true;
@@ -768,7 +784,14 @@ $("editPhotoBtn").addEventListener("click",async()=>{
   if(selectedPhoto.size>5*1024*1024){status.textContent="Please choose an image smaller than 5 MB.";return;}
   if(!prompt){status.textContent="Describe the changes you want to make.";return;}
   const form=new FormData();
-  form.append("image",selectedPhoto);form.append("prompt",prompt);
+  try {
+    const resizedPhoto = await resizeForWorkersAI(selectedPhoto);
+    form.append("image",resizedPhoto,"nova-reference.jpg");
+  } catch (error) {
+    status.textContent=error.message||"Could not prepare the uploaded photo.";
+    return;
+  }
+  form.append("prompt",prompt);
   form.append("roomType",$("roomType").value);form.append("style",$("photoStyle").value);
   button.disabled=true;button.textContent="Creating your design…";
   status.textContent="NOVA is editing your photo. Free AI models may take a little while.";

@@ -12,6 +12,13 @@
 3. **Privacy and consent need a proper user-facing explanation.** Users should know their image is sent to Cloudflare Workers AI for processing, and should avoid uploading private or sensitive home images.
 4. **External service dependency.** Model availability, quota, response format and pricing may change. Add monitoring and a graceful failure path.
 
+### Improvements implemented in this branch
+
+- The API rejects declared request bodies larger than 6 MB before parsing multipart form data, requires a multipart form submission, rejects empty files, and handles image-read failures safely. The 5 MB JPEG limit and JPEG signature check remain in place.
+- The API accepts only the design styles offered by the interface, in addition to validating prompt length and interior/exterior selection.
+- The interface now requires an explicit acknowledgement that the photo and prompt are sent to Cloudflare Workers AI, and its prompt limit is aligned with the server limit.
+- A `_headers` file adds baseline browser security headers and disables caching for the API path. A strict Content Security Policy is not yet configured because the current page uses inline scripts and external libraries; it needs a careful compatibility review.
+
 ### Improvements identified in the source
 
 - The upload UI previously claimed WEBP and a 10 MB maximum, while the server accepts JPEG only and enforces 5 MB. The upload label has now been corrected to say JPG only and max 5 MB.
@@ -22,7 +29,7 @@
 
 ## Required pre-launch checklist
 
-- [ ] Implement server-side rate limits and abuse protection.
+- [ ] Configure and test a Cloudflare edge rate-limiting/WAF rule for `POST /api/edit` (for example, a conservative per-IP request threshold). Confirm the rule is available on the account plan. The application code does not yet provide durable per-user or per-IP rate limiting; do not treat the new request-size checks as a substitute.
 - [ ] Review request size handling and reject oversized requests before expensive processing.
 - [ ] Add clear privacy notice and consent before photo submission.
 - [ ] Confirm provider terms, data handling, model usage rights and current pricing.

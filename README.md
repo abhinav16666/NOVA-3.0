@@ -18,6 +18,8 @@ The project owner reports manually testing the homepage on desktop and mobile, A
 
 - [Buyer brief, limitations and handover checklist](docs/BUYER-BRIEF.md)
 - [Demo video script, recording checklist and presentation outline](docs/DEMO-GUIDE.md)
+- [Preliminary security and launch-readiness review](docs/SECURITY-REVIEW.md)
+- [Privacy notice draft — requires review before publication](docs/PRIVACY-NOTICE-DRAFT.md)
 
 ## Free architecture
 

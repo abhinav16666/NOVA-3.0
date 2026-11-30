@@ -104,6 +104,16 @@ main{padding:20px;max-width:1800px;margin:auto}
 .photo-editor label{display:block;margin:12px 0 6px;font-size:11px;color:#cbd5e1}
 .photo-editor select,.photo-editor textarea,.photo-editor input{width:100%;padding:10px;border-radius:8px;background:#080f1d;color:white;border:1px solid #34445e}
 .photo-editor textarea{min-height:90px;resize:vertical}
+.area-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.compare{position:relative;margin-top:12px;overflow:hidden;border-radius:10px;background:#080f1d;aspect-ratio:4/3;max-height:420px}
+.compare img{display:block;width:100%;height:100%;object-fit:contain}
+.compare .after-layer{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.compare .compare-tag{position:absolute;top:10px;padding:6px 9px;border-radius:7px;background:#08111dcc;font-size:11px}
+.compare .before-tag{left:10px}.compare .after-tag{right:10px}
+.compare input{position:absolute;left:8%;bottom:12px;width:84%;accent-color:#22d3ee}
+.project-list{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0d1728}
+.project-list h3{margin:0 0 8px;font-size:13px}
+.project-list p{font-size:11px;color:var(--muted);margin:5px 0}
 .photo-editor button{width:100%;margin-top:13px}
 #editStatus{font-size:12px;line-height:1.5;color:#a5f3fc;margin-top:10px;white-space:pre-wrap}
 #resultImage{width:100%;max-height:420px;object-fit:contain;background:#080f1d;border-radius:10px;margin-top:10px}
@@ -239,17 +249,18 @@ footer{
         <div class="photo-editor">
           <h3>Real photo customization</h3>
           <p>Upload a photo, choose the area, describe your changes, and create an AI design concept.</p>
-          <label for="roomType">What are you designing?</label>
-          <select id="roomType"><option value="interior">Interior</option><option value="exterior">Exterior</option></select>
+          <div class="area-grid"><div><label for="roomType">Design type</label><select id="roomType"><option value="interior">Interior</option><option value="exterior">Exterior</option></select></div><div><label for="designArea">Specific area</label><select id="designArea"><option>Living room</option><option>Bedroom</option><option>Kitchen</option><option>Bathroom</option><option>Dining room</option><option>Home office</option><option>House facade</option><option>Garden</option><option>Balcony</option><option>Patio</option></select></div></div>
           <label for="photoStyle">Design style</label>
-          <select id="photoStyle"><option>Modern</option><option>Minimalist</option><option>Luxury</option><option>Traditional Indian</option><option>Scandinavian</option><option>Industrial</option><option>Contemporary</option></select>
+          <select id="photoStyle"><option>Modern</option><option>Minimalist</option><option>Luxury</option><option>Traditional Indian</option><option>Scandinavian</option><option>Industrial</option><option>Contemporary</option><option>Japandi</option><option>Mediterranean</option><option>Bohemian</option><option>Modern farmhouse</option><option>Art Deco</option></select>
           <label for="photoPrompt">Describe exactly what to change</label>
           <textarea id="photoPrompt" maxlength="700" placeholder="Example: Make the living room modern with warm wooden flooring, cream walls, soft lighting and a larger window."></textarea>
           
           <button class="primary" id="editPhotoBtn" type="button">✦ Customize my photo</button>
           <div id="editStatus" role="status" aria-live="polite"></div>
           <div id="resultWrap" hidden>
-            <h3>Your redesigned concept</h3><img id="resultImage" alt="AI redesigned home concept">
+            <h3>Your redesigned concept</h3>
+            <div class="compare" id="compareBox"><img id="originalCompare" alt="Original uploaded photo"><div class="after-layer" id="afterLayer"><img id="resultImage" alt="AI redesigned home concept"></div><span class="compare-tag before-tag">BEFORE</span><span class="compare-tag after-tag">AFTER</span><input id="compareSlider" type="range" min="0" max="100" value="50" aria-label="Compare original and redesigned photo"></div>
+            <p class="studio-note">Move the slider to compare your original photo with the AI design.</p>
             <button class="secondary" id="downloadResultBtn" type="button">↓ Download result</button>
           </div>
         </div>
@@ -331,6 +342,7 @@ footer{
           <button class="secondary" id="exportBtn">↓ Export settings</button>
           <button class="secondary" id="randomBtn">✦ Surprise me</button>
         </div>
+        <div class="project-list"><h3>Saved projects on this device</h3><div id="savedProjects"><p>No saved projects yet. Click “Save design” to save your current settings.</p></div></div>
         <p class="studio-note">
           Your preview uses editable 3D concept models. They are creative starting points,
           not finished engineering or manufacturing models.
@@ -642,13 +654,27 @@ function getSettings(){
   };
 }
 
+function renderSavedProjects(){
+  const host=$("savedProjects");
+  if(!host)return;
+  try{
+    const projects=JSON.parse(localStorage.getItem("novaProjects")||"[]");
+    host.replaceChildren();
+    if(!projects.length){const p=document.createElement("p");p.textContent="No saved projects yet. Click “Save design” to save your current settings.";host.appendChild(p);return;}
+    projects.forEach((project,index)=>{
+      const row=document.createElement("div");row.style.cssText="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #26334a";
+      const info=document.createElement("span");info.style.cssText="font-size:11px;color:#dbeafe";info.textContent=(project.name||"Untitled")+" · "+project.type;
+      const load=document.createElement("button");load.className="secondary";load.textContent="Load";load.type="button";load.addEventListener("click",()=>{ $("designName").value=project.name||"My Dream Design";$("color").value=project.color;$("background").value=project.background;$("size").value=project.size;$("lighting").value=project.lighting;$("surface").value=project.surface;setType(project.type);if(scene)scene.background=new THREE.Color(backgrounds[project.background]||backgrounds.dark);addMessage("Loaded "+(project.name||"your saved project")+".");});
+      row.append(info,load);host.appendChild(row);
+    });
+  }catch(error){host.textContent="Saved projects could not be loaded in this browser."}
+}
 $("saveBtn").addEventListener("click",()=>{
   try{
-    localStorage.setItem("novaDesign",JSON.stringify(getSettings()));
-    addMessage("Your design has been saved in this browser. You can return to it on this device.");
-  }catch(e){
-    addMessage("Your browser could not save the design. Try exporting the settings instead.");
-  }
+    const projects=JSON.parse(localStorage.getItem("novaProjects")||"[]");
+    const settings=getSettings();projects.unshift(settings);localStorage.setItem("novaProjects",JSON.stringify(projects.slice(0,10)));
+    renderSavedProjects();addMessage("Your design settings have been saved on this device. Saved projects are local to this browser, not an online account.");
+  }catch(e){addMessage("Your browser could not save the design. Try exporting the settings instead.");}
 });
 
 $("exportBtn").addEventListener("click",()=>{
@@ -784,6 +810,8 @@ $("editPhotoBtn").addEventListener("click",async()=>{
   if(selectedPhoto.size>5*1024*1024){status.textContent="Please choose an image smaller than 5 MB.";return;}
   if(!prompt){status.textContent="Describe the changes you want to make.";return;}
   const form=new FormData();
+  const area=$("designArea").value;
+  const fullPrompt=`Redesign the ${area.toLowerCase()}. ${prompt}`;
   try {
     const resizedPhoto = await resizeForWorkersAI(selectedPhoto);
     form.append("image",resizedPhoto,"nova-reference.jpg");
@@ -791,7 +819,7 @@ $("editPhotoBtn").addEventListener("click",async()=>{
     status.textContent=error.message||"Could not prepare the uploaded photo.";
     return;
   }
-  form.append("prompt",prompt);
+  form.append("prompt",fullPrompt);
   form.append("roomType",$("roomType").value);form.append("style",$("photoStyle").value);
   button.disabled=true;button.textContent="Creating your design…";
   status.textContent="NOVA is editing your photo. Free AI models may take a little while.";
@@ -807,12 +835,14 @@ $("editPhotoBtn").addEventListener("click",async()=>{
     const blob=await response.blob();
     if(latestEditedImage)URL.revokeObjectURL(latestEditedImage);
     latestEditedImage=URL.createObjectURL(blob);
-    $("resultImage").src=latestEditedImage;$("resultWrap").hidden=false;
+    $("originalCompare").src=URL.createObjectURL(selectedPhoto);
+    $("resultImage").src=latestEditedImage;$("afterLayer").style.clipPath="inset(0 0 0 50%)";$("compareSlider").value=50;$("resultWrap").hidden=false;
     status.textContent="Your design concept is ready. Review it before making real construction decisions.";
     addMessage("Your photo-based design concept is ready. Scroll down in the AI panel to view and download it.");
   }catch(error){status.textContent=error.message||"Could not connect to NOVA. Please try again.";}
   finally{button.disabled=false;button.textContent="✦ Customize my photo";}
 });
+$("compareSlider").addEventListener("input",e=>{$("afterLayer").style.clipPath=`inset(0 0 0 ${e.target.value}%)`;});
 $("downloadResultBtn").addEventListener("click",()=>{
   if(!latestEditedImage)return;
   const a=document.createElement("a");a.href=latestEditedImage;a.download="nova-home-design.png";
@@ -834,6 +864,7 @@ $("imageUpload").addEventListener("change",e=>{
   reader.readAsDataURL(file);
 });
 
+renderSavedProjects();
 init3D();
 })();
 </script>

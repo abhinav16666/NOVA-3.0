@@ -1,5 +1,7 @@
 const MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+const MAX_REQUEST_BYTES = 6 * 1024 * 1024;
+const ALLOWED_STYLES = new Set(["modern", "minimalist", "luxury", "traditional indian", "scandinavian", "industrial", "contemporary", "japandi", "mediterranean", "bohemian", "modern farmhouse", "art deco"]);
 
 function jsonError(message, status = 400, code = "NOVA_REQUEST_ERROR") {
   return Response.json({ error: message, code }, {
@@ -43,6 +45,15 @@ export async function onRequestGet({ env }) {
 }
 
 export async function onRequestPost({ request, env }) {
+  const contentLength = request.headers.get("content-length");
+  if (contentLength && (!/^\\d+$/.test(contentLength) || Number(contentLength) > MAX_REQUEST_BYTES)) {
+    return jsonError("The upload request is too large. Please use a JPG photo smaller than 5 MB.", 413, "REQUEST_TOO_LARGE");
+  }
+  const contentType = request.headers.get("content-type") || "";
+  if (!contentType.toLowerCase().startsWith("multipart/form-data;")) {
+    return jsonError("Please submit the photo using the NOVA upload form.", 415, "FORM_TYPE_UNSUPPORTED");
+  }
+
   if (!env.AI || typeof env.AI.run !== "function") {
     return jsonError(
       "The Cloudflare Workers AI binding is missing. In Pages Settings → Bindings, add Workers AI with variable name AI, save, then redeploy.",
@@ -62,6 +73,9 @@ export async function onRequestPost({ request, env }) {
   if (!file || typeof file.arrayBuffer !== "function") {
     return jsonError("Please upload a photo first.", 400, "IMAGE_MISSING");
   }
+  if (file.size === 0) {
+    return jsonError("The selected photo is empty. Please choose another JPG.", 400, "IMAGE_EMPTY");
+  }
   if (file.size > MAX_IMAGE_BYTES) {
     return jsonError("Please use an image smaller than 5 MB.", 413, "IMAGE_TOO_LARGE");
   }
@@ -69,20 +83,28 @@ export async function onRequestPost({ request, env }) {
     return jsonError("Please upload a JPG photo. NOVA prepares the image as JPG before sending it to the model.", 415, "IMAGE_TYPE_UNSUPPORTED");
   }
 
-  const bytes = new Uint8Array(await file.arrayBuffer());
+  let bytes;
+  try {
+    bytes = new Uint8Array(await file.arrayBuffer());
+  } catch {
+    return jsonError("NOVA could not read that photo. Please choose it again.", 400, "IMAGE_READ_FAILED");
+  }
   if (!validJpeg(bytes)) {
     return jsonError("The uploaded file is not a valid JPG image.", 415, "INVALID_IMAGE_SIGNATURE");
   }
 
   const prompt = String(form.get("prompt") || "").trim();
   const roomType = String(form.get("roomType") || "interior").toLowerCase();
-  const style = String(form.get("style") || "modern").trim().slice(0, 60);
+  const style = String(form.get("style") || "modern").trim().toLowerCase();
 
   if (!prompt || prompt.length > 500) {
     return jsonError("Describe the changes in 1–500 characters.", 400, "PROMPT_INVALID");
   }
   if (!["interior", "exterior"].includes(roomType)) {
     return jsonError("Choose interior or exterior.", 400, "ROOM_TYPE_INVALID");
+  }
+  if (!ALLOWED_STYLES.has(style)) {
+    return jsonError("Choose one of the available design styles.", 400, "STYLE_INVALID");
   }
 
   const designPrompt = [

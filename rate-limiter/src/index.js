@@ -1,7 +1,9 @@
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_REQUESTS = 10;
+
 export class NovaRateLimiter {
-  constructor(ctx, env) {
+  constructor(ctx) {
     this.ctx = ctx;
-    this.env = env;
   }
 
   async fetch(request) {
@@ -10,28 +12,35 @@ export class NovaRateLimiter {
     }
 
     const now = Date.now();
-    const windowMs = 10 * 60 * 1000;
-    const maxRequests = 5;
+    this.ctx.storage.sql.exec(
+      "CREATE TABLE IF NOT EXISTS rate_limit (bucket TEXT PRIMARY KEY, window_start INTEGER NOT NULL, request_count INTEGER NOT NULL)"
+    );
 
-    const result = await this.ctx.storage.transaction(async (txn) => {
-      let state = await txn.get("window");
-      if (!state || now >= state.resetAt) {
-        state = { count: 0, resetAt: now + windowMs };
-      }
+    const rows = this.ctx.storage.sql.exec(
+      `INSERT INTO rate_limit (bucket, window_start, request_count)
+       VALUES ('image-edit', ?, 1)
+       ON CONFLICT(bucket) DO UPDATE SET
+         window_start = CASE
+           WHEN rate_limit.window_start <= ? THEN excluded.window_start
+           ELSE rate_limit.window_start
+         END,
+         request_count = CASE
+           WHEN rate_limit.window_start <= ? THEN 1
+           ELSE rate_limit.request_count + 1
+         END
+       RETURNING request_count, window_start`,
+      now,
+      now - WINDOW_MS,
+      now - WINDOW_MS
+    ).toArray();
 
-      if (state.count >= maxRequests) {
-        return { allowed: false, resetAt: state.resetAt };
-      }
+    const row = rows[0];
+    if (!row) return new Response("Unavailable", { status: 503 });
 
-      state.count += 1;
-      await txn.put("window", state);
-      return { allowed: true, resetAt: state.resetAt };
-    });
-
-    if (!result.allowed) {
-      const retryAfter = Math.max(1, Math.ceil((result.resetAt - now) / 1000));
+    if (row.request_count > MAX_REQUESTS) {
+      const retryAfter = Math.max(1, Math.ceil((row.window_start + WINDOW_MS - now) / 1000));
       return Response.json(
-        { ok: false, error: "Too many image-edit requests. Please try again later." },
+        { ok: false, error: "Too many image-edit requests. Please wait before trying again." },
         { status: 429, headers: { "Retry-After": String(retryAfter), "Cache-Control": "no-store" } }
       );
     }
@@ -41,7 +50,19 @@ export class NovaRateLimiter {
 }
 
 export default {
-  async fetch() {
-    return new Response("NOVA rate-limit service", { status: 200 });
+  async fetch(request, env) {
+    if (request.method !== "POST" || new URL(request.url).pathname !== "/check") {
+      return new Response("Not found", { status: 404 });
+    }
+
+    // This Worker is intended to be called through a private Pages Service Binding.
+    // Hash the edge-provided client IP before using it as a Durable Object name.
+    const clientIp = request.headers.get("x-nova-client-ip");
+    if (!clientIp || clientIp.length > 64) return new Response("Unavailable", { status: 503 });
+
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(clientIp));
+    const bucketId = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+    const id = env.LIMITER.idFromName(bucketId);
+    return env.LIMITER.get(id).fetch("https://rate-limiter.internal/check", { method: "POST" });
   }
 };

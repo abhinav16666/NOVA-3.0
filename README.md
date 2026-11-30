@@ -2,6 +2,23 @@
 
 NOVA is a home-design prototype that lets a visitor upload a JPG/PNG photo, describe interior or exterior changes, and request an AI-generated design concept.
 
+## Product features
+
+- Responsive monochrome landing page
+- Interior and exterior photo-editing workflow
+- AI-generated visual concepts using a reference photo
+- Before-and-after comparison slider
+- Download generated images
+- Save and reload design settings locally in the same browser
+- Basic 3D preview/demo area
+
+The project owner reports manually testing the homepage on desktop and mobile, AI photo editing, comparison slider, image download, saved projects and navigation. This is not an independent QA or security audit.
+
+## Project and demo documentation
+
+- [Buyer brief, limitations and handover checklist](docs/BUYER-BRIEF.md)
+- [Demo video script, recording checklist and presentation outline](docs/DEMO-GUIDE.md)
+
 ## Free architecture
 
 - **Cloudflare Pages Free** hosts the website.
@@ -47,6 +64,8 @@ For a Git-integrated Pages project, Cloudflare automatically starts a deployment
 - Image edits can alter details or fail to preserve exact architectural structure. Treat outputs as visual concepts, not engineering or construction plans.
 - Cloudflare Pages Free has build and request limits. Free hosting and AI availability are not guaranteed forever.
 - The public demo has no user accounts, persistent per-user quotas, or strong abuse prevention. Do not treat it as a commercial SaaS or accept payments until proper authentication, abuse controls, privacy terms, and cost controls are added.
+- Saved projects store settings locally in the current browser; they are not cloud-synced and do not store a user's account data.
+- The 3D studio is a basic demonstration, not professional CAD/BIM software.
 - Do not upload private or sensitive home photos.
 
 ## Local preview

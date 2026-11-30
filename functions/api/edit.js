@@ -86,7 +86,18 @@ export async function onRequestPost({ request, env }) {
     }
     return jsonError("The AI model returned an unexpected result. Please try again.", 502);
   } catch (error) {
-    console.error("NOVA image edit error:", error?.message || "Unknown error");
-    return jsonError("The free AI model is busy or temporarily unavailable. Please try again later.", 503);
+    const detail = String(error?.message || "");
+    console.error("NOVA image edit error:", detail || "Unknown error");
+
+    if (/3042|5028|no such model|invalid model|model.*(deprecated|removed|not found|unavailable)/i.test(detail)) {
+      return jsonError("NOVA's configured image model is no longer available in Cloudflare's current model catalogue. Photo editing is paused until a supported no-cost model is configured. No upgrade or payment is needed.", 503);
+    }
+    if (/3036|daily free allocation|used up.*neurons/i.test(detail)) {
+      return jsonError("NOVA has reached Cloudflare's daily free AI allowance. Please try after the daily reset; do not upgrade or add payment details.", 429);
+    }
+    if (/3040|capacity temporarily exceeded|out of capacity/i.test(detail)) {
+      return jsonError("Cloudflare's AI service is temporarily at capacity. Please try again later.", 503);
+    }
+    return jsonError("NOVA could not complete the image edit. The backend log contains the technical error; no payment is required to troubleshoot it.", 503);
   }
 }

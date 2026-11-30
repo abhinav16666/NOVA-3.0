@@ -46,7 +46,7 @@ export async function onRequestGet({ env }) {
 
 export async function onRequestPost({ request, env }) {
   const contentLength = request.headers.get("content-length");
-  if (contentLength && (!/^\\d+$/.test(contentLength) || Number(contentLength) > MAX_REQUEST_BYTES)) {
+  if (contentLength && (!/^\d+$/.test(contentLength) || Number(contentLength) > MAX_REQUEST_BYTES)) {
     return jsonError("The upload request is too large. Please use a JPG photo smaller than 5 MB.", 413, "REQUEST_TOO_LARGE");
   }
   const contentType = request.headers.get("content-type") || "";

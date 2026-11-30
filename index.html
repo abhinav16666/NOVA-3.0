@@ -255,8 +255,8 @@ footer{
         </div>
 
         <div class="disclaimer">
-          NOVA free AI beta. Photo edits use Cloudflare Workers AI's beta image-to-image model.
-          Results may vary, and daily free usage limits apply.
+          NOVA uses Cloudflare Workers AI FLUX.2 Klein for photo-based design concepts.
+          Free daily usage limits and temporary model availability apply. Results may vary.
         </div>
 
       </div>
@@ -757,7 +757,7 @@ let selectedPhoto = null;
 let latestEditedImage = null;
 async function resizeForWorkersAI(file) {
   const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, 512 / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, 480 / Math.max(bitmap.width, bitmap.height));
   const width = Math.max(1, Math.round(bitmap.width * scale));
   const height = Math.max(1, Math.round(bitmap.height * scale));
   const canvas = document.createElement("canvas");
@@ -800,7 +800,7 @@ $("editPhotoBtn").addEventListener("click",async()=>{
     const response=await fetch("/api/edit",{method:"POST",body:form});
     if(!response.ok){
       const data=await response.json().catch(()=>({}));
-      throw new Error(data.error||"The edit request failed. Try again later.");
+      throw new Error((data.error||"The edit request failed. Try again later.")+(data.code?" ["+data.code+"]":""));
     }
     const contentType=response.headers.get("content-type")||"";
     if(!contentType.startsWith("image/"))throw new Error("The AI service returned an unexpected response.");

@@ -21,7 +21,7 @@ The FLUX.2 [klein] 4B model supports image generation and editing using referenc
 6. Deploy the project.
 7. In the Pages project, open **Settings → Functions → Workers AI bindings** (or the bindings section shown in your dashboard).
 8. Add a binding with variable name `AI`, then save and redeploy.
-9. Open the site's `/api/edit` path. It should return a small JSON health response.
+9. Open the site's `/api/edit` path. It should return JSON with `ok: true` and `aiBindingConfigured: true`. If it says `false`, check the Pages project's Workers AI binding named exactly `AI`, then redeploy.
 
 The site and function are served from the same origin, so the browser does not need an API URL or API key.
 
@@ -33,7 +33,7 @@ For a Git-integrated Pages project, Cloudflare automatically starts a deployment
 
 1. Open the deployed NOVA site.
 2. Upload a JPG or PNG home photo smaller than 5 MB.
-3. The browser resizes the reference image to a maximum 512-pixel edge for the model.
+3. The browser resizes the reference image to a maximum 480-pixel edge so both dimensions remain below the model's 512×512 reference-image limit.
 4. Choose Interior or Exterior.
 5. Describe the changes and select a style.
 6. Click **Customize my photo**.
@@ -43,7 +43,7 @@ For a Git-integrated Pages project, Cloudflare automatically starts a deployment
 
 - FLUX.2 [klein] 4B is a hosted partner model with per-image-tile pricing. The 10,000-Neuron daily free allocation is shared across eligible Workers AI usage; it is not unlimited. Cloudflare's published model pricing and daily allowance can change.
 - On Workers Free, requests stop when the free daily allocation is exhausted. They resume after the daily reset. This project does not require upgrading or adding a payment method.
-- The model accepts reference images up to 512×512 pixels; NOVA resizes uploads in the browser before sending them.
+- The model accepts reference images smaller than 512×512 pixels; NOVA resizes uploads in the browser to a maximum 480-pixel edge before sending them.
 - Image edits can alter details or fail to preserve exact architectural structure. Treat outputs as visual concepts, not engineering or construction plans.
 - Cloudflare Pages Free has build and request limits. Free hosting and AI availability are not guaranteed forever.
 - The public demo has no user accounts, persistent per-user quotas, or strong abuse prevention. Do not treat it as a commercial SaaS or accept payments until proper authentication, abuse controls, privacy terms, and cost controls are added.

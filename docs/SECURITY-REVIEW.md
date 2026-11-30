@@ -17,7 +17,7 @@
 - The API rejects declared request bodies larger than 6 MB before parsing multipart form data, requires a multipart form submission, rejects empty files, and handles image-read failures safely. The 5 MB JPEG limit and JPEG signature check remain in place.
 - The API accepts only the design styles offered by the interface, in addition to validating prompt length and interior/exterior selection.
 - The interface now requires an explicit acknowledgement that the photo and prompt are sent to Cloudflare Workers AI, and its prompt limit is aligned with the server limit.
-- A `_headers` file adds baseline browser security headers and disables caching for the API path. A strict Content Security Policy is not yet configured because the current page uses inline scripts and external libraries; it needs a careful compatibility review.
+- A `_headers` file adds baseline headers to static-site responses. The Pages Function also adds security headers directly to its JSON and image responses and disables API response caching. A strict Content Security Policy is not yet configured because the current page uses inline scripts and external libraries; it needs a careful compatibility review. The early 6 MB request check uses the `Content-Length` header when present; platform-level request limits and rate limiting remain necessary.
 
 ### Improvements identified in the source
 
@@ -30,7 +30,7 @@
 ## Required pre-launch checklist
 
 - [ ] Configure and test a Cloudflare edge rate-limiting/WAF rule for `POST /api/edit` (for example, a conservative per-IP request threshold). Confirm the rule is available on the account plan. The application code does not yet provide durable per-user or per-IP rate limiting; do not treat the new request-size checks as a substitute.
-- [ ] Review request size handling and reject oversized requests before expensive processing.
+- [ ] Confirm Cloudflare platform request-size limits and test oversized requests, including requests where `Content-Length` is absent.
 - [ ] Add clear privacy notice and consent before photo submission.
 - [ ] Confirm provider terms, data handling, model usage rights and current pricing.
 - [ ] Add a contact/support method that does not expose private personal details.

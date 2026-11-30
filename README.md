@@ -6,10 +6,10 @@ NOVA is a home-design prototype that lets a visitor upload a JPG/PNG photo, desc
 
 - **Cloudflare Pages Free** hosts the website.
 - **Cloudflare Pages Functions** provides the `/api/edit` endpoint.
-- **Cloudflare Workers AI** runs the image-to-image model `@cf/runwayml/stable-diffusion-v1-5-img2img`.
+- **Cloudflare Workers AI** uses `@cf/black-forest-labs/flux-2-klein-4b` for image editing.
 - No OpenAI API key, paid Node server, or separate AI API key is needed.
 
-The selected Cloudflare model is currently listed as beta and at $0.00 per step. Cloudflare Workers AI has a free daily allocation of 10,000 neurons. Model availability, limits, and quality can change; requests can fail when the service is busy or free allocation is exhausted.
+The FLUX.2 [klein] 4B model supports image generation and editing using reference images. It is priced by input/output image tiles, not at $0 per request. Cloudflare Workers AI currently includes a shared free allocation of 10,000 Neurons per day. On the Workers Free plan, requests fail after the daily allowance is exhausted; they resume after the daily reset. Do not enable a paid plan or add billing details for this free-only setup.
 
 ## Deploy with Cloudflare Pages
 
@@ -27,25 +27,27 @@ The site and function are served from the same origin, so the browser does not n
 
 ### Triggering a new deployment
 
-For a Git-integrated Pages project, Cloudflare automatically starts a deployment when a new commit is pushed to the configured production branch. A manual Retry button is not required for this normal deployment flow. Check the Deployments tab for the new build and its status.
+For a Git-integrated Pages project, Cloudflare automatically starts a deployment when a new commit is pushed to the configured production branch. Check the Deployments tab for the new build and its status.
 
 ## Test
 
 1. Open the deployed NOVA site.
 2. Upload a JPG or PNG home photo smaller than 5 MB.
-3. Choose Interior or Exterior.
-4. Describe the changes and select a style.
-5. Click **Customize my photo**.
-6. Download the generated concept if the model returns an image.
+3. The browser resizes the reference image to a maximum 512-pixel edge for the model.
+4. Choose Interior or Exterior.
+5. Describe the changes and select a style.
+6. Click **Customize my photo**.
+7. Download the generated concept if the model returns an image.
 
 ## Free-tier limitations
 
-- The image-to-image model is **beta**. Results may change the room/building more than expected, and details may be distorted.
-- The free Workers AI allowance is 10,000 neurons per day across eligible models. Limits reset daily at 00:00 UTC; requests may stop when limits are reached.
-- Cloudflare Pages Free currently allows 500 builds per month. Pages Functions requests count against Workers Free quotas.
-- Free hosting and AI availability are not guaranteed forever.
+- FLUX.2 [klein] 4B is a hosted partner model with per-image-tile pricing. The 10,000-Neuron daily free allocation is shared across eligible Workers AI usage; it is not unlimited. Cloudflare's published model pricing and daily allowance can change.
+- On Workers Free, requests stop when the free daily allocation is exhausted. They resume after the daily reset. This project does not require upgrading or adding a payment method.
+- The model accepts reference images up to 512×512 pixels; NOVA resizes uploads in the browser before sending them.
+- Image edits can alter details or fail to preserve exact architectural structure. Treat outputs as visual concepts, not engineering or construction plans.
+- Cloudflare Pages Free has build and request limits. Free hosting and AI availability are not guaranteed forever.
 - The public demo has no user accounts, persistent per-user quotas, or strong abuse prevention. Do not treat it as a commercial SaaS or accept payments until proper authentication, abuse controls, privacy terms, and cost controls are added.
-- Do not upload private or sensitive home photos. AI-generated design concepts are visual ideas, not engineering or construction plans.
+- Do not upload private or sensitive home photos.
 
 ## Local preview
 

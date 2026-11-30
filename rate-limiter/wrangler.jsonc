@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nova-rate-limiter",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": false,
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "LIMITER",
+        "class_name": "NovaRateLimiter"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["NovaRateLimiter"]
+    }
+  ]
+}

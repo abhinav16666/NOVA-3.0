@@ -25,6 +25,10 @@ The selected Cloudflare model is currently listed as beta and at $0.00 per step.
 
 The site and function are served from the same origin, so the browser does not need an API URL or API key.
 
+### Triggering a new deployment
+
+For a Git-integrated Pages project, Cloudflare automatically starts a deployment when a new commit is pushed to the configured production branch. A manual Retry button is not required for this normal deployment flow. Check the Deployments tab for the new build and its status.
+
 ## Test
 
 1. Open the deployed NOVA site.

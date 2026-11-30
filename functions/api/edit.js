@@ -1,76 +1,119 @@
 const MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
-function jsonError(message, status = 400) {
-  return Response.json({ error: message }, { status });
+function jsonError(message, status = 400, code = "NOVA_REQUEST_ERROR") {
+  return Response.json({ error: message, code }, {
+    status,
+    headers: { "Cache-Control": "no-store" }
+  });
 }
 
-function validSignature(bytes, type) {
-  if (type === "image/jpeg") return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
-  if (type === "image/png") {
-    return bytes.length >= 8 &&
-      bytes[0] === 137 && bytes[1] === 80 && bytes[2] === 78 && bytes[3] === 71 &&
-      bytes[4] === 13 && bytes[5] === 10 && bytes[6] === 26 && bytes[7] === 10;
-  }
-  return false;
+function validJpeg(bytes) {
+  return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
 }
 
-export async function onRequestGet() {
+function getErrorText(error) {
+  const parts = [
+    error?.message,
+    error?.cause?.message,
+    error?.name,
+    typeof error === "string" ? error : ""
+  ].filter(Boolean);
+  return parts.join(" | ").slice(0, 1200) || "Unknown Workers AI error";
+}
+
+function imageResponse(bytes) {
+  return new Response(bytes, {
+    headers: {
+      "Content-Type": "image/png",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff"
+    }
+  });
+}
+
+export async function onRequestGet({ env }) {
   return Response.json({
     ok: true,
     service: "NOVA free photo editor",
     model: MODEL,
-    note: "Image editing uses Cloudflare Workers AI free daily allocation."
-  });
+    aiBindingConfigured: Boolean(env.AI),
+    note: "Uses the Cloudflare Workers AI binding. Free daily allocation and model availability limits apply."
+  }, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function onRequestPost({ request, env }) {
-  if (!env.AI) return jsonError("The Cloudflare Workers AI binding named AI is not enabled for this Pages project.", 503);
+  if (!env.AI || typeof env.AI.run !== "function") {
+    return jsonError(
+      "The Cloudflare Workers AI binding is missing. In Pages Settings → Bindings, add Workers AI with variable name AI, save, then redeploy.",
+      503,
+      "AI_BINDING_MISSING"
+    );
+  }
 
   let form;
   try {
     form = await request.formData();
   } catch {
-    return jsonError("Could not read the upload. Please choose a JPG or PNG photo.");
+    return jsonError("Could not read the upload. Please choose a JPG photo.", 400, "INVALID_FORM");
   }
 
   const file = form.get("image");
-  if (!file || typeof file.arrayBuffer !== "function") return jsonError("Please upload a photo first.");
-  if (file.size > MAX_IMAGE_BYTES) return jsonError("Please use an image smaller than 5 MB.");
-  if (!["image/jpeg", "image/png"].includes(file.type)) return jsonError("Only JPG and PNG photos are supported.");
+  if (!file || typeof file.arrayBuffer !== "function") {
+    return jsonError("Please upload a photo first.", 400, "IMAGE_MISSING");
+  }
+  if (file.size > MAX_IMAGE_BYTES) {
+    return jsonError("Please use an image smaller than 5 MB.", 413, "IMAGE_TOO_LARGE");
+  }
+  if (file.type !== "image/jpeg") {
+    return jsonError("Please upload a JPG photo. NOVA prepares the image as JPG before sending it to the model.", 415, "IMAGE_TYPE_UNSUPPORTED");
+  }
 
   const bytes = new Uint8Array(await file.arrayBuffer());
-  if (!validSignature(bytes, file.type)) return jsonError("The uploaded file is not a valid JPG or PNG image.");
+  if (!validJpeg(bytes)) {
+    return jsonError("The uploaded file is not a valid JPG image.", 415, "INVALID_IMAGE_SIGNATURE");
+  }
 
   const prompt = String(form.get("prompt") || "").trim();
   const roomType = String(form.get("roomType") || "interior").toLowerCase();
   const style = String(form.get("style") || "modern").trim().slice(0, 60);
-  if (!prompt || prompt.length > 500) return jsonError("Describe the changes in 1–500 characters.");
-  if (!["interior", "exterior"].includes(roomType)) return jsonError("Choose interior or exterior.");
+
+  if (!prompt || prompt.length > 500) {
+    return jsonError("Describe the changes in 1–500 characters.", 400, "PROMPT_INVALID");
+  }
+  if (!["interior", "exterior"].includes(roomType)) {
+    return jsonError("Choose interior or exterior.", 400, "ROOM_TYPE_INVALID");
+  }
 
   const designPrompt = [
-    "Edit the supplied reference photo into a photorealistic home renovation concept.",
-    "Use the supplied image as the primary visual reference, preserving its subject and viewpoint.",
-    `View: ${roomType}.`,
-    `Design style: ${style}.`,
+    "Use the supplied reference photo as the starting image and edit it into a realistic home design concept.",
+    "Preserve the same room or building, camera viewpoint, and major structural layout as much as possible.",
+    `This is an ${roomType} design.`,
+    `Desired style: ${style}.`,
     `Requested changes: ${prompt}`,
-    "Keep the existing room or building recognizable and preserve major structural features where possible."
+    "Make only the requested design changes. Produce a photorealistic architectural photograph, not a drawing, collage, or a completely different property."
   ].join(" ");
 
   try {
-    // FLUX.2 [klein] accepts image references through multipart form data.
-    // The browser resizes uploaded photos to a maximum 512px edge first.
+    // Cloudflare's FLUX.2 Klein binding requires multipart form data.
+    // The input image must be no larger than 512x512 pixels.
     const modelForm = new FormData();
     modelForm.append("prompt", designPrompt);
-    modelForm.append("input_image_0", new Blob([bytes], { type: file.type }), file.name || "reference.jpg");
+    modelForm.append("input_image_0", new Blob([bytes], { type: "image/jpeg" }), "reference.jpg");
     modelForm.append("width", "1024");
     modelForm.append("height", "768");
 
+    // Serializing FormData through Response supplies the multipart boundary.
     const serialized = new Response(modelForm);
+    const contentType = serialized.headers.get("content-type");
+    if (!serialized.body || !contentType?.includes("multipart/form-data")) {
+      return jsonError("NOVA could not prepare the image request for Cloudflare.", 500, "MULTIPART_SERIALIZATION_FAILED");
+    }
+
     const result = await env.AI.run(MODEL, {
       multipart: {
         body: serialized.body,
-        contentType: serialized.headers.get("content-type")
+        contentType
       }
     });
 
@@ -78,26 +121,52 @@ export async function onRequestPost({ request, env }) {
       const binary = atob(result.image);
       const output = new Uint8Array(binary.length);
       for (let i = 0; i < binary.length; i++) output[i] = binary.charCodeAt(i);
-      return new Response(output, {
+      return imageResponse(output);
+    }
+    if (result instanceof Uint8Array || result instanceof ArrayBuffer) {
+      return imageResponse(result);
+    }
+    if (result instanceof Response) {
+      if (!result.ok) {
+        const responseText = (await result.text()).slice(0, 500);
+        console.error("NOVA model HTTP response:", result.status, responseText);
+        return jsonError("Cloudflare's image model returned an HTTP error. Check the Pages Function logs for its status.", 502, "MODEL_HTTP_ERROR");
+      }
+      return new Response(result.body, {
         headers: {
-          "Content-Type": "image/png",
+          "Content-Type": result.headers.get("content-type") || "image/png",
           "Cache-Control": "no-store",
           "X-Content-Type-Options": "nosniff"
         }
       });
     }
 
-    return jsonError("Cloudflare returned an unexpected image response. Please try again.", 502);
+    console.error("NOVA unexpected model response:", Object.keys(result || {}));
+    return jsonError("Cloudflare returned an unexpected image response. Check the Pages Function logs.", 502, "MODEL_RESPONSE_INVALID");
   } catch (error) {
-    const detail = String(error?.message || "");
-    console.error("NOVA image edit error:", detail || "Unknown error");
+    const detail = getErrorText(error);
+    console.error("NOVA_IMAGE_EDIT_FAILURE", JSON.stringify({
+      model: MODEL,
+      errorName: error?.name || "Error",
+      detail
+    }));
 
-    if (/3036|daily free allocation|used up.*neurons/i.test(detail)) {
-      return jsonError("NOVA has reached Cloudflare's daily free AI allowance. Please try after the daily reset. No upgrade or payment is needed.", 429);
+    if (/3036|daily free allocation|used up.*neurons|quota|limit exceeded/i.test(detail)) {
+      return jsonError("Cloudflare's daily free AI allowance has been reached. Please try after the daily reset. No upgrade or payment is needed.", 429, "DAILY_FREE_LIMIT");
     }
-    if (/3040|capacity temporarily exceeded|out of capacity/i.test(detail)) {
-      return jsonError("Cloudflare's AI service is temporarily at capacity. Please try again later.", 503);
+    if (/3040|capacity temporarily exceeded|out of capacity|overloaded|temporarily unavailable/i.test(detail)) {
+      return jsonError("Cloudflare's AI service is temporarily busy. Please try again later.", 503, "MODEL_BUSY");
     }
-    return jsonError("NOVA could not complete the image edit. Please retry later. If it continues, check the Cloudflare Pages Function logs for the technical error. No payment is required to troubleshoot it.", 503);
+    if (/model.*(not found|unavailable|deprecated)|no such model|unknown model/i.test(detail)) {
+      return jsonError("Cloudflare could not find the configured image model. Check the model ID in the Pages Function logs.", 503, "MODEL_NOT_AVAILABLE");
+    }
+
+    // Keep a useful error code visible to the user while retaining the full
+    // technical detail in Cloudflare's server-side Function logs.
+    return jsonError(
+      "Cloudflare Workers AI rejected or failed this request. Open Pages → Functions → Logs and look for NOVA_IMAGE_EDIT_FAILURE. No payment is required to troubleshoot it.",
+      502,
+      "WORKERS_AI_REQUEST_FAILED"
+    );
   }
 }

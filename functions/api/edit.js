@@ -2,11 +2,17 @@ const MODEL = "@cf/black-forest-labs/flux-2-klein-4b";
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 const MAX_REQUEST_BYTES = 6 * 1024 * 1024;
 const ALLOWED_STYLES = new Set(["modern", "minimalist", "luxury", "traditional indian", "scandinavian", "industrial", "contemporary", "japandi", "mediterranean", "bohemian", "modern farmhouse", "art deco"]);
+const SECURITY_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+};
 
 function jsonError(message, status = 400, code = "NOVA_REQUEST_ERROR") {
   return Response.json({ error: message, code }, {
     status,
-    headers: { "Cache-Control": "no-store" }
+    headers: { "Cache-Control": "no-store", ...SECURITY_HEADERS }
   });
 }
 
@@ -29,7 +35,8 @@ function imageResponse(bytes) {
     headers: {
       "Content-Type": "image/png",
       "Cache-Control": "no-store",
-      "X-Content-Type-Options": "nosniff"
+      ...SECURITY_HEADERS,
+      "Cache-Control": "no-store"
     }
   });
 }
@@ -154,13 +161,11 @@ export async function onRequestPost({ request, env }) {
         console.error("NOVA model HTTP response:", result.status, responseText);
         return jsonError("Cloudflare's image model returned an HTTP error. Check the Pages Function logs for its status.", 502, "MODEL_HTTP_ERROR");
       }
-      return new Response(result.body, {
-        headers: {
-          "Content-Type": result.headers.get("content-type") || "image/png",
-          "Cache-Control": "no-store",
-          "X-Content-Type-Options": "nosniff"
-        }
-      });
+      const responseHeaders = new Headers(result.headers);
+      responseHeaders.set("Content-Type", result.headers.get("content-type") || "image/png");
+      responseHeaders.set("Cache-Control", "no-store");
+      for (const [name, value] of Object.entries(SECURITY_HEADERS)) responseHeaders.set(name, value);
+      return new Response(result.body, { headers: responseHeaders });
     }
 
     console.error("NOVA unexpected model response:", Object.keys(result || {}));

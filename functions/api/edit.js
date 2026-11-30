@@ -35,8 +35,7 @@ function imageResponse(bytes) {
     headers: {
       "Content-Type": "image/png",
       "Cache-Control": "no-store",
-      ...SECURITY_HEADERS,
-      "Cache-Control": "no-store"
+      ...SECURITY_HEADERS
     }
   });
 }
@@ -48,7 +47,7 @@ export async function onRequestGet({ env }) {
     model: MODEL,
     aiBindingConfigured: Boolean(env.AI),
     note: "Uses the Cloudflare Workers AI binding. Free daily allocation and model availability limits apply."
-  }, { headers: { "Cache-Control": "no-store" } });
+  }, { headers: { "Cache-Control": "no-store", ...SECURITY_HEADERS } });
 }
 
 export async function onRequestPost({ request, env }) {

@@ -336,7 +336,8 @@ footer{color:#777}
           <label for="photoStyle">Design style</label>
           <select id="photoStyle"><option>Modern</option><option>Minimalist</option><option>Luxury</option><option>Traditional Indian</option><option>Scandinavian</option><option>Industrial</option><option>Contemporary</option><option>Japandi</option><option>Mediterranean</option><option>Bohemian</option><option>Modern farmhouse</option><option>Art Deco</option></select>
           <label for="photoPrompt">Describe exactly what to change</label>
-          <textarea id="photoPrompt" maxlength="700" placeholder="Example: Make the living room modern with warm wooden flooring, cream walls, soft lighting and a larger window."></textarea>
+          <textarea id="photoPrompt" maxlength="450" placeholder="Example: Make the living room modern with warm wooden flooring, cream walls, soft lighting and a larger window."></textarea>
+          <label style="display:flex;gap:9px;align-items:flex-start;font-size:11px;line-height:1.5;color:#555;margin-top:12px"><input id="photoConsent" type="checkbox" style="margin-top:2px;flex:0 0 auto"> I understand that my photo and design prompt are sent to Cloudflare Workers AI for processing. I will not upload sensitive or private images.</label>
           
           <button class="primary" id="editPhotoBtn" type="button">✦ Customize my photo</button>
           <div id="editStatus" role="status" aria-live="polite"></div>
@@ -897,6 +898,8 @@ $("editPhotoBtn").addEventListener("click",async()=>{
   if(!["image/jpeg","image/png"].includes(selectedPhoto.type)){status.textContent="Please choose a JPG or PNG photo.";return;}
   if(selectedPhoto.size>5*1024*1024){status.textContent="Please choose an image smaller than 5 MB.";return;}
   if(!prompt){status.textContent="Describe the changes you want to make.";return;}
+  if(prompt.length>450){status.textContent="Please keep your description under 450 characters.";return;}
+  if(!$("photoConsent").checked){status.textContent="Please confirm that you understand how your photo is processed.";return;}
   const form=new FormData();
   const area=$("designArea").value;
   const fullPrompt=`Redesign the ${area.toLowerCase()}. ${prompt}`;

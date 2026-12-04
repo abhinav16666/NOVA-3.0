@@ -98,6 +98,27 @@ main{padding:20px;max-width:1800px;margin:auto}
 .upload-area input{max-width:100%;margin-top:8px}
 #imagePreview{max-width:100%;max-height:150px;margin-top:10px;border-radius:9px;display:none}
 .disclaimer{font-size:10px;color:#8290a8;line-height:1.5;margin-top:12px}
+.photo-editor{margin-top:14px;padding:14px;background:#0d1728;border:1px solid #34445e;border-radius:12px}
+.photo-editor h3{margin:0 0 7px;font-size:15px}
+.photo-editor p{font-size:12px;color:var(--muted);line-height:1.5}
+.photo-editor label{display:block;margin:12px 0 6px;font-size:11px;color:#cbd5e1}
+.photo-editor select,.photo-editor textarea,.photo-editor input{width:100%;padding:10px;border-radius:8px;background:#080f1d;color:white;border:1px solid #34445e}
+.photo-editor textarea{min-height:90px;resize:vertical}
+.area-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.compare{position:relative;margin-top:12px;overflow:hidden;border-radius:10px;background:#080f1d;aspect-ratio:4/3;max-height:420px}
+.compare img{display:block;width:100%;height:100%;object-fit:contain}
+.compare .after-layer{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.compare .compare-tag{position:absolute;top:10px;padding:6px 9px;border-radius:7px;background:#08111dcc;font-size:11px}
+.compare .before-tag{left:10px}.compare .after-tag{right:10px}
+.compare input{position:absolute;left:8%;bottom:12px;width:84%;accent-color:#22d3ee}
+.project-list{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0d1728}
+.project-list h3{margin:0 0 8px;font-size:13px}
+.project-list p{font-size:11px;color:var(--muted);margin:5px 0}
+.photo-editor button{width:100%;margin-top:13px}
+#editStatus{font-size:12px;line-height:1.5;color:#a5f3fc;margin-top:10px;white-space:pre-wrap}
+#resultImage{width:100%;max-height:420px;object-fit:contain;background:#080f1d;border-radius:10px;margin-top:10px}
+#resultWrap{margin-top:18px}
+#resultWrap[hidden]{display:none}
 .studio{display:flex;flex-direction:column}
 .studio-content{padding:16px}
 .categories{
@@ -168,6 +189,70 @@ footer{
   .welcome h1{font-size:21px}
   .pill{display:none}
 }
+
+/* NOVA premium monochrome launch theme */
+:root{--bg:#f5f5f3;--panel:#fff;--panel2:#f1f1ef;--line:#dededb;--text:#111;--muted:#666;--purple:#111;--cyan:#777}
+body{background:var(--bg);color:var(--text)}
+header{background:#fff;border-bottom:1px solid #e5e5e2;color:#111}
+.logo{color:#111;text-decoration:none}.logo span{color:#777}.logo .logo-dot{color:#111}
+.top-nav{display:flex;gap:26px;margin-left:auto;margin-right:30px}
+.top-nav a{font-size:12px;color:#555;text-decoration:none}.top-nav a:hover{color:#000}
+.nav-cta,.hero-primary{background:#111;color:#fff;text-decoration:none;padding:11px 16px;border-radius:7px;font-size:12px;font-weight:700}
+.status{color:#444}.pill{color:#555;border-color:#ddd}
+main{max-width:1500px;padding:24px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:55px 4px 58px;min-height:420px}
+.hero-copy{max-width:650px}.eyebrow,.section-kicker{font-size:10px;letter-spacing:2px;font-weight:800;color:#666}
+.eyebrow-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#111;margin-right:8px}
+.hero h1{font-size:clamp(40px,5.4vw,70px);letter-spacing:-3px;line-height:1.02;margin:18px 0}
+.hero h1 span{color:#777}.hero-lead{max-width:520px;font-size:15px;line-height:1.8;color:#666}
+.hero-actions{display:flex;gap:12px;align-items:center;margin-top:25px}.hero-primary span{margin-left:12px}
+.hero-secondary{color:#222;text-decoration:none;font-size:12px;font-weight:700;padding:11px 14px}
+.hero-proof{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;color:#666;font-size:10px}
+.hero-art{position:relative;min-height:320px;display:grid;place-items:center}
+.art-glow{position:absolute;width:80%;height:80%;background:radial-gradient(ellipse,#ddd 0%,transparent 70%);filter:blur(20px)}
+.art-window{position:relative;width:min(100%,490px);padding:13px;background:#fff;border:1px solid #ddd;border-radius:12px;box-shadow:0 24px 70px #00000012}
+.art-window-top,.art-window-bottom{display:flex;justify-content:space-between;color:#777;font-size:8px;letter-spacing:1px;padding:5px 4px 11px}
+.art-live{color:#222}.art-room{height:245px;position:relative;overflow:hidden;background:linear-gradient(145deg,#e8e6e0 0 58%,#c8c4bc 58% 100%)}
+.art-wall{position:absolute;inset:0 0 38% 0;background:linear-gradient(110deg,#eeece6,#d9d6cf)}
+.art-window-frame{position:absolute;left:9%;top:13%;width:31%;height:48%;border:7px solid #fff;background:linear-gradient(130deg,#c6d0cd,#f2f0e9);box-shadow:0 5px 15px #0002}
+.art-window-frame i{position:absolute;left:50%;height:100%;width:3px;background:#fff}.art-window-frame i+ i{display:none}
+.art-artwork{position:absolute;right:12%;top:13%;width:22%;height:31%;background:linear-gradient(135deg,#aaa49a,#e5e0d7);border:7px solid #f8f7f3;box-shadow:0 4px 12px #0002}
+.art-sofa{position:absolute;left:22%;bottom:15%;width:53%;height:30%;background:#a9a49a;border-radius:13px 13px 5px 5px;box-shadow:0 12px 16px #0002}
+.art-sofa b{position:absolute;left:4%;top:-20%;width:92%;height:45%;background:#c1bcb2;border-radius:12px}
+.art-sofa i,.art-sofa em{position:absolute;top:18%;width:25%;height:55%;background:#d6d0c6;border-radius:7px}
+.art-sofa i{left:20%}.art-sofa em{right:20%}
+.art-table{position:absolute;left:40%;bottom:8%;width:24%;height:7%;border-radius:50%;background:#6e6a63;box-shadow:0 8px 0 -3px #5c5852}
+.art-plant{position:absolute;right:7%;bottom:12%;width:28px;height:85px;border-bottom:18px solid #777;border-left:8px solid transparent;border-right:8px solid transparent}
+.art-plant i{position:absolute;bottom:55px;left:0;width:18px;height:32px;border-radius:100% 0 100% 0;background:#74796f;transform:rotate(-25deg)}
+.art-plant i+ i{left:12px;transform:rotate(35deg)}.art-plant i+ i+ i{left:4px;bottom:72px}
+.art-lamp{position:absolute;left:10%;bottom:12%;height:85px;width:4px;background:#777}
+.art-lamp:before{content:"";position:absolute;top:-9px;left:-16px;width:36px;height:24px;background:#f7f4e9;clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.floating-note{position:absolute;left:-8px;bottom:12%;display:flex;gap:10px;align-items:center;background:#fff;padding:12px 15px;border:1px solid #e4e4e1;border-radius:9px;box-shadow:0 12px 30px #00000012}
+.floating-note>span{font-size:20px}.floating-note b,.floating-note small{display:block}.floating-note b{font-size:11px}.floating-note small{font-size:9px;color:#777;margin-top:3px}
+.floating-chip{position:absolute;right:-3px;top:13%;background:#111;color:white;padding:9px 12px;font-size:8px;letter-spacing:1.5px;border-radius:4px}
+.feature-strip{padding:28px 0 36px;border-top:1px solid #ddd;border-bottom:1px solid #ddd}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:17px}
+.feature-card{background:#fff;border:1px solid #e4e4e1;border-radius:10px;padding:20px}
+.feature-icon{width:32px;height:32px;border-radius:8px;background:#f0f0ee;display:grid;place-items:center;font-size:17px}
+.feature-card h3{font-size:14px;margin:14px 0 6px}.feature-card p{font-size:12px;line-height:1.7;color:#666;margin:0}
+.welcome{display:none}
+.panel{background:#fff;border-color:#e1e1de;box-shadow:0 8px 28px #00000008}
+.panel-head{border-bottom-color:#e7e7e4}.panel-head h2{color:#111}
+.ai-intro{background:#f2f2f0;border-color:#e2e2df}.ai-intro h3{color:#111}.ai-intro p{color:#666}
+.bot{background:#f1f1ef;border-color:#e4e4e1;color:#222}.user{background:#171717;color:#fff}
+.chat-label{color:#777}.chat-input input,.photo-editor select,.photo-editor textarea,.photo-editor input,.control select,.control input[type=text]{background:#fafaf9;color:#111;border-color:#ddd}
+.primary{background:#111;color:#fff}.secondary{background:#f3f3f1;border-color:#ddd;color:#222}
+.upload-area,.photo-editor,.project-list,.control{background:#f8f8f6;border-color:#e1e1de;color:#555}
+.photo-editor label,.control label{color:#555}
+.category{background:#f6f6f4;border-color:#e2e2df;color:#333}.category.active{background:#111;border-color:#111;color:#fff}
+.viewer{background:radial-gradient(ellipse at 50% 45%,#e7e7e4 0%,#d7d7d3 48%,#c8c8c3 100%);border-color:#ddd}
+.viewer-label,.viewer-buttons button{background:#fff;color:#222;border-color:#ddd}
+.viewer-hint{color:#555}.studio-note,.disclaimer{color:#777}
+.project-list p{color:#666}
+footer{color:#777}
+#resultImage{background:#eee}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:35px 2px}.hero-art{min-height:280px}.top-nav{display:none}.feature-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -181,12 +266,31 @@ footer{
 </header>
 
 <main>
-  <section class="welcome">
-    <h1>Welcome to your creative universe.</h1>
-    <p>Imagine it with AI. Build it in the Design Studio.</p>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR AI-POWERED CREATIVE STUDIO</div>
+      <h1>Reimagine your space.<br><span>Make it yours.</span></h1>
+      <p class="hero-lead">Turn a photo of your home into a fresh design concept. Explore ideas, customize a 3D preview and bring your vision one step closer.</p>
+      <div class="hero-actions"><a class="hero-primary" href="#workspace">Start designing <span>↗</span></a><a class="hero-secondary" href="#features">Explore NOVA</a></div>
+      <div class="hero-proof"><span>✦ AI photo concepts</span><span>◈ Interactive 3D previews</span><span>↓ Download your result</span></div>
+    </div>
+    <div class="hero-art" aria-label="Illustration of a redesigned modern living room">
+      <div class="art-glow"></div><div class="art-window"><div class="art-window-top"><span>YOUR SPACE / REIMAGINED</span><span class="art-live">● PREVIEW</span></div>
+        <div class="art-room"><div class="art-wall"></div><div class="art-window-frame"><i></i></div><div class="art-artwork"></div><div class="art-sofa"><b></b><i></i><em></em></div><div class="art-table"></div><div class="art-plant"><i></i><i></i><i></i></div><div class="art-lamp"></div></div>
+        <div class="art-window-bottom"><span>MODERN LIVING · WARM MINIMAL</span><span>01 / 03</span></div>
+      </div>
+      <div class="floating-note"><span>✦</span><div><b>Fresh ideas,</b><small>made from your photo</small></div></div><div class="floating-chip">NOVA DESIGN STUDIO</div>
+    </div>
+  </section>
+  <section class="feature-strip" id="features"><div class="section-kicker">DESIGN WITHOUT THE GUESSWORK</div>
+    <div class="feature-grid">
+      <article class="feature-card"><div class="feature-icon">✦</div><h3>AI photo redesign</h3><p>Upload a room or home photo and explore an AI-generated design concept from your description.</p></article>
+      <article class="feature-card"><div class="feature-icon">◈</div><h3>Interactive 3D studio</h3><p>Experiment with concept models, colours, materials, lighting and scale in your browser.</p></article>
+      <article class="feature-card"><div class="feature-icon">↓</div><h3>Save and share ideas</h3><p>Download your generated concept and save design settings locally on your device.</p></article>
+    </div>
   </section>
 
-  <div class="workspace">
+  <div class="workspace" id="workspace">
 
     <!-- LEFT: AI PANEL -->
     <section class="panel">
@@ -220,15 +324,36 @@ footer{
         </div>
 
         <div class="upload-area">
-          <div>Upload a reference design image</div>
-          <input type="file" id="imageUpload" accept="image/*">
+          <div>Upload a home photo (JPG only · max 5 MB)</div>
+          <input type="file" id="imageUpload" accept="image/jpeg,image/png">
           <img id="imagePreview" alt="Uploaded reference preview">
         </div>
 
-        <div class="disclaimer">
-          Demo mode: chat suggestions are generated in your browser.
-          Image generation is not connected to an AI image service yet.
+        <div class="photo-editor">
+          <h3>Real photo customization</h3>
+          <p>Upload a photo, choose the area, describe your changes, and create an AI design concept.</p>
+          <div class="area-grid"><div><label for="roomType">Design type</label><select id="roomType"><option value="interior">Interior</option><option value="exterior">Exterior</option></select></div><div><label for="designArea">Specific area</label><select id="designArea"><option>Living room</option><option>Bedroom</option><option>Kitchen</option><option>Bathroom</option><option>Dining room</option><option>Home office</option><option>House facade</option><option>Garden</option><option>Balcony</option><option>Patio</option></select></div></div>
+          <label for="photoStyle">Design style</label>
+          <select id="photoStyle"><option>Modern</option><option>Minimalist</option><option>Luxury</option><option>Traditional Indian</option><option>Scandinavian</option><option>Industrial</option><option>Contemporary</option><option>Japandi</option><option>Mediterranean</option><option>Bohemian</option><option>Modern farmhouse</option><option>Art Deco</option></select>
+          <label for="photoPrompt">Describe exactly what to change</label>
+          <textarea id="photoPrompt" maxlength="450" placeholder="Example: Make the living room modern with warm wooden flooring, cream walls, soft lighting and a larger window."></textarea>
+          <label style="display:flex;gap:9px;align-items:flex-start;font-size:11px;line-height:1.5;color:#555;margin-top:12px"><input id="photoConsent" type="checkbox" style="margin-top:2px;flex:0 0 auto"> I understand that my photo and design prompt are sent to Cloudflare Workers AI for processing. I will not upload sensitive or private images.</label>
+          
+          <button class="primary" id="editPhotoBtn" type="button">✦ Customize my photo</button>
+          <div id="editStatus" role="status" aria-live="polite"></div>
+          <div id="resultWrap" hidden>
+            <h3>Your redesigned concept</h3>
+            <div class="compare" id="compareBox"><img id="originalCompare" alt="Original uploaded photo"><div class="after-layer" id="afterLayer"><img id="resultImage" alt="AI redesigned home concept"></div><span class="compare-tag before-tag">BEFORE</span><span class="compare-tag after-tag">AFTER</span><input id="compareSlider" type="range" min="0" max="100" value="50" aria-label="Compare original and redesigned photo"></div>
+            <p class="studio-note">Move the slider to compare your original photo with the AI design.</p>
+            <button class="secondary" id="downloadResultBtn" type="button">↓ Download result</button>
+          </div>
         </div>
+
+        <div class="disclaimer">
+          NOVA uses Cloudflare Workers AI FLUX.2 Klein for photo-based design concepts.
+          Free daily usage limits and temporary model availability apply. Results may vary.
+        </div>
+
       </div>
     </section>
 
@@ -301,6 +426,7 @@ footer{
           <button class="secondary" id="exportBtn">↓ Export settings</button>
           <button class="secondary" id="randomBtn">✦ Surprise me</button>
         </div>
+        <div class="project-list"><h3>Saved projects on this device</h3><div id="savedProjects"><p>No saved projects yet. Click “Save design” to save your current settings.</p></div></div>
         <p class="studio-note">
           Your preview uses editable 3D concept models. They are creative starting points,
           not finished engineering or manufacturing models.
@@ -310,7 +436,12 @@ footer{
   </div>
 </main>
 
-<footer>NOVA 6.0 · CREATE WITHOUT LIMITS · YOUR IDEAS, YOUR WORLD</footer>
+<section id="how-it-works" class="feature-strip" style="margin-top:34px;border-bottom:0"><div class="section-kicker">A SIMPLE CREATIVE WORKFLOW</div><div class="feature-grid">
+<article class="feature-card"><div class="feature-icon">01</div><h3>Upload a photo</h3><p>Choose a clear JPG or PNG image of the room or exterior you want to reimagine.</p></article>
+<article class="feature-card"><div class="feature-icon">02</div><h3>Describe your vision</h3><p>Choose an area and style, then explain the changes you would like to explore.</p></article>
+<article class="feature-card"><div class="feature-icon">03</div><h3>Review your concept</h3><p>Compare the result with your original and download the generated image.</p></article>
+</div></section>
+<footer><strong>NOVA.</strong> · AI DESIGN CONCEPTS & CREATIVE TOOLS<br><span style="display:block;margin-top:8px">AI results are visual concepts, not construction plans. Free AI usage limits and availability apply.</span></footer>
 
 <!-- Three.js classic scripts -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -612,13 +743,27 @@ function getSettings(){
   };
 }
 
+function renderSavedProjects(){
+  const host=$("savedProjects");
+  if(!host)return;
+  try{
+    const projects=JSON.parse(localStorage.getItem("novaProjects")||"[]");
+    host.replaceChildren();
+    if(!projects.length){const p=document.createElement("p");p.textContent="No saved projects yet. Click “Save design” to save your current settings.";host.appendChild(p);return;}
+    projects.forEach((project,index)=>{
+      const row=document.createElement("div");row.style.cssText="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #26334a";
+      const info=document.createElement("span");info.style.cssText="font-size:11px;color:#dbeafe";info.textContent=(project.name||"Untitled")+" · "+project.type;
+      const load=document.createElement("button");load.className="secondary";load.textContent="Load";load.type="button";load.addEventListener("click",()=>{ $("designName").value=project.name||"My Dream Design";$("color").value=project.color;$("background").value=project.background;$("size").value=project.size;$("lighting").value=project.lighting;$("surface").value=project.surface;setType(project.type);if(scene)scene.background=new THREE.Color(backgrounds[project.background]||backgrounds.dark);addMessage("Loaded "+(project.name||"your saved project")+".");});
+      row.append(info,load);host.appendChild(row);
+    });
+  }catch(error){host.textContent="Saved projects could not be loaded in this browser."}
+}
 $("saveBtn").addEventListener("click",()=>{
   try{
-    localStorage.setItem("novaDesign",JSON.stringify(getSettings()));
-    addMessage("Your design has been saved in this browser. You can return to it on this device.");
-  }catch(e){
-    addMessage("Your browser could not save the design. Try exporting the settings instead.");
-  }
+    const projects=JSON.parse(localStorage.getItem("novaProjects")||"[]");
+    const settings=getSettings();projects.unshift(settings);localStorage.setItem("novaProjects",JSON.stringify(projects.slice(0,10)));
+    renderSavedProjects();addMessage("Your design settings have been saved on this device. Saved projects are local to this browser, not an online account.");
+  }catch(e){addMessage("Your browser could not save the design. Try exporting the settings instead.");}
 });
 
 $("exportBtn").addEventListener("click",()=>{
@@ -719,9 +864,81 @@ $("suggestBtn").addEventListener("click",()=>{
 });
 
 $("imageBtn").addEventListener("click",()=>{
-  addMessage("Image generation is not connected yet. This button is a placeholder for a future secure AI image-generation service. You can upload a reference image below in the meantime.");
+  document.querySelector(".photo-editor").scrollIntoView({behavior:"smooth",block:"center"});
+  $("photoPrompt").focus();
 });
 
+let selectedPhoto = null;
+let latestEditedImage = null;
+async function resizeForWorkersAI(file) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 480 / Math.max(bitmap.width, bitmap.height));
+  const width = Math.max(1, Math.round(bitmap.width * scale));
+  const height = Math.max(1, Math.round(bitmap.height * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  context.drawImage(bitmap, 0, 0, width, height);
+  bitmap.close();
+  return await new Promise((resolve, reject) => {
+    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Could not prepare the photo for AI editing.")), "image/jpeg", 0.88);
+  });
+}
+
+$("imageUpload").addEventListener("change",e=>{
+  selectedPhoto = e.target.files && e.target.files[0] ? e.target.files[0] : null;
+  $("resultWrap").hidden = true;
+  if(latestEditedImage){URL.revokeObjectURL(latestEditedImage);latestEditedImage=null;}
+});
+$("editPhotoBtn").addEventListener("click",async()=>{
+  const status=$("editStatus"), button=$("editPhotoBtn");
+  const prompt=$("photoPrompt").value.trim();
+  if(!selectedPhoto){status.textContent="Please upload a home photo first.";return;}
+  if(!["image/jpeg","image/png"].includes(selectedPhoto.type)){status.textContent="Please choose a JPG or PNG photo.";return;}
+  if(selectedPhoto.size>5*1024*1024){status.textContent="Please choose an image smaller than 5 MB.";return;}
+  if(!prompt){status.textContent="Describe the changes you want to make.";return;}
+  if(prompt.length>450){status.textContent="Please keep your description under 450 characters.";return;}
+  if(!$("photoConsent").checked){status.textContent="Please confirm that you understand how your photo is processed.";return;}
+  const form=new FormData();
+  const area=$("designArea").value;
+  const fullPrompt=`Redesign the ${area.toLowerCase()}. ${prompt}`;
+  try {
+    const resizedPhoto = await resizeForWorkersAI(selectedPhoto);
+    form.append("image",resizedPhoto,"nova-reference.jpg");
+  } catch (error) {
+    status.textContent=error.message||"Could not prepare the uploaded photo.";
+    return;
+  }
+  form.append("prompt",fullPrompt);
+  form.append("roomType",$("roomType").value);form.append("style",$("photoStyle").value);
+  button.disabled=true;button.textContent="Creating your design…";
+  status.textContent="NOVA is editing your photo. Free AI models may take a little while.";
+  $("resultWrap").hidden=true;
+  try{
+    const response=await fetch("/api/edit",{method:"POST",body:form});
+    if(!response.ok){
+      const data=await response.json().catch(()=>({}));
+      throw new Error((data.error||"The edit request failed. Try again later.")+(data.code?" ["+data.code+"]":""));
+    }
+    const contentType=response.headers.get("content-type")||"";
+    if(!contentType.startsWith("image/"))throw new Error("The AI service returned an unexpected response.");
+    const blob=await response.blob();
+    if(latestEditedImage)URL.revokeObjectURL(latestEditedImage);
+    latestEditedImage=URL.createObjectURL(blob);
+    $("originalCompare").src=URL.createObjectURL(selectedPhoto);
+    $("resultImage").src=latestEditedImage;$("afterLayer").style.clipPath="inset(0 0 0 50%)";$("compareSlider").value=50;$("resultWrap").hidden=false;
+    status.textContent="Your design concept is ready. Review it before making real construction decisions.";
+    addMessage("Your photo-based design concept is ready. Scroll down in the AI panel to view and download it.");
+  }catch(error){status.textContent=error.message||"Could not connect to NOVA. Please try again.";}
+  finally{button.disabled=false;button.textContent="✦ Customize my photo";}
+});
+$("compareSlider").addEventListener("input",e=>{$("afterLayer").style.clipPath=`inset(0 0 0 ${e.target.value}%)`;});
+$("downloadResultBtn").addEventListener("click",()=>{
+  if(!latestEditedImage)return;
+  const a=document.createElement("a");a.href=latestEditedImage;a.download="nova-home-design.png";
+  document.body.appendChild(a);a.click();a.remove();
+});
 $("imageUpload").addEventListener("change",e=>{
   const file=e.target.files[0];
   if(!file)return;
@@ -738,6 +955,7 @@ $("imageUpload").addEventListener("change",e=>{
   reader.readAsDataURL(file);
 });
 
+renderSavedProjects();
 init3D();
 })();
 </script>

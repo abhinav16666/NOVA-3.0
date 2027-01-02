@@ -1,13 +1,13 @@
 # NOVA — Preliminary Security & Readiness Review
 
-**Review type:** Static source review of the current `index.html` and `functions/api/edit.js` on the `nova/real-photo-editor` branch.  
+**Review type:** Preliminary static source review. The rate-limiting changes are isolated on `nova/security-rate-limit`; the live production branch remains `nova/real-photo-editor`.  
 **Not included:** Live penetration testing, dependency audit, Cloudflare account review, browser automation, privacy/legal review or load testing.
 
 ## Findings
 
 ### High priority before a public commercial launch
 
-1. **No visible per-user or per-IP usage controls in the reviewed image endpoint.** The endpoint calls Workers AI when a valid request is submitted. Add server-side rate limiting and abuse controls before promoting it widely; do not rely on front-end restrictions.
+1. **Rate limiting implementation is prepared but not deployed or runtime-tested.** The `nova/security-rate-limit` branch adds a private Worker + SQLite Durable Object limiter (10 requests per IP per 10 minutes) and checks it before Workers AI. It remains inactive until the Worker is deployed and the Pages Service Binding `NOVA_RATE_LIMITER` is configured. Do not merge or promote this branch before preview tests pass.
 2. **No authentication or user-specific quotas.** The current prototype should be treated as a public demo, not a paid multi-user service.
 3. **Privacy and consent need a proper user-facing explanation.** Users should know their image is sent to Cloudflare Workers AI for processing, and should avoid uploading private or sensitive home images.
 4. **External service dependency.** Model availability, quota, response format and pricing may change. Add monitoring and a graceful failure path.
@@ -25,11 +25,13 @@
 - Server-side checks validate JPEG MIME type and JPEG signature, prompt length and the interior/exterior selector.
 - API responses use `Cache-Control: no-store`; generated image responses also set `X-Content-Type-Options: nosniff`.
 - The endpoint logs model failures server-side and returns a generic error to the visitor.
+- The separate `nova/security-rate-limit` test branch adds a SQLite-backed Durable Object counter with an atomic update and hashes the Cloudflare edge client IP before using it as a Durable Object identifier. Setup instructions: `docs/RATE-LIMITING-SETUP.md`. This is a preliminary implementation and has not been deployed or tested in the Cloudflare account.
 - The HTML interface stores saved project settings in the visitor's browser. This is not cloud backup.
 
 ## Required pre-launch checklist
 
-- [ ] Configure and test a Cloudflare edge rate-limiting/WAF rule for `POST /api/edit` (for example, a conservative per-IP request threshold). Confirm the rule is available on the account plan. The application code does not yet provide durable per-user or per-IP rate limiting; do not treat the new request-size checks as a substitute.
+- [ ] Deploy the `nova-rate-limiter` Worker and bind it to the Pages project as Service Binding `NOVA_RATE_LIMITER` in preview first; follow `docs/RATE-LIMITING-SETUP.md`.
+- [ ] Test the per-IP threshold, `Retry-After` response, reset window, and fail-closed behavior before considering a production merge. Shared household/school/mobile IPs may share a quota.
 - [ ] Confirm Cloudflare platform request-size limits and test oversized requests, including requests where `Content-Length` is absent.
 - [ ] Add clear privacy notice and consent before photo submission.
 - [ ] Confirm provider terms, data handling, model usage rights and current pricing.

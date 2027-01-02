@@ -113,6 +113,45 @@ export async function onRequestPost({ request, env }) {
     return jsonError("Choose one of the available design styles.", 400, "STYLE_INVALID");
   }
 
+  // Enforce a shared per-IP limit before invoking the paid/quota-limited AI model.
+  // Configure NOVA_RATE_LIMITER as a private Cloudflare Pages Service Binding.
+  const clientIp = request.headers.get("CF-Connecting-IP");
+  if (!env.NOVA_RATE_LIMITER || !clientIp) {
+    return jsonError("NOVA's request-protection service is not configured yet. Please try again later.", 503, "RATE_LIMITER_UNAVAILABLE");
+  }
+
+  let limitResponse;
+  try {
+    limitResponse = await env.NOVA_RATE_LIMITER.fetch("https://nova-rate-limiter.internal/check", {
+      method: "POST",
+      headers: { "x-nova-client-ip": clientIp }
+    });
+  } catch (error) {
+    console.error("NOVA_RATE_LIMITER_FAILURE", getErrorText(error));
+    return jsonError("NOVA's request-protection service is temporarily unavailable. Please try again later.", 503, "RATE_LIMITER_UNAVAILABLE");
+  }
+
+  if (limitResponse.status === 429) {
+    const retryAfter = limitResponse.headers.get("Retry-After") || "600";
+    return new Response(JSON.stringify({
+      error: "Too many image-edit requests from this network. Please wait before trying again.",
+      code: "RATE_LIMITED"
+    }), {
+      status: 429,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+        "Retry-After": retryAfter,
+        ...SECURITY_HEADERS
+      }
+    });
+  }
+
+  if (!limitResponse.ok) {
+    console.error("NOVA_RATE_LIMITER_UNAVAILABLE", limitResponse.status);
+    return jsonError("NOVA's request-protection service is temporarily unavailable. Please try again later.", 503, "RATE_LIMITER_UNAVAILABLE");
+  }
+
   const designPrompt = [
     "Use the supplied reference photo as the starting image and edit it into a realistic home design concept.",
     "Preserve the same room or building, camera viewpoint, and major structural layout as much as possible.",
